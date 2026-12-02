@@ -26,7 +26,7 @@ html body .font-sans{font-family:'Noto Sans Thai', system-ui, -apple-system, 'Se
 .fyt-nav.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .fyt-nav.open .menu-btn span:nth-child(2){opacity:0}
 .fyt-nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media (max-width:1180px){
+@media (max-width:900px){
   .fyt-nav .menu-btn{display:grid}
   .fyt-nav .links .map-li{order:-1}
   .fyt-nav .links .map{border:0;border-radius:0;padding:12px 16px}
@@ -74,6 +74,26 @@ html:root, html:root[data-theme]{
 <meta property="og:title" content="สำรองเงินสดหลังเกษียณ — ไม่ต้องขายตอนราคาต่ำ">
 <meta property="og:description" content="จำลองการถอน Bitcoin หลังเกษียณ ถ้าสำรองเงินสดไว้ใช้แทนการขายตอนราคาต่ำ Bitcoin จะอยู่ได้นานขึ้นกี่ปี และควรสำรองกี่ปี">
 <meta name="twitter:card" content="summary">
+<style id="fyt-dd">
+/* "วางแผนการเงินด้วย Bitcoin" menu group: dropdown on desktop, fold-out list in the phone menu */
+header .links .dd{position:relative}
+header .links .dd-btn{font:inherit;font-size:15.5px;font-weight:500;color:#a0978f;background:none;border:0;padding:0;margin:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+header .links .dd-btn:hover,header .links .dd.show .dd-btn{color:#f4f0ea}
+header .links .dd-caret{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;flex:none}
+header .links .dd.show .dd-caret{transform:translateY(2px) rotate(-135deg)}
+header .links .dd-menu{display:none;position:absolute;top:calc(100% + 12px);left:-14px;z-index:60;list-style:none;margin:0;padding:8px 0;min-width:270px;background:#151311;border:1px solid rgba(247,147,26,.28);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+header .links .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+header .links .dd-menu li{display:block}
+header .links .dd-menu a{display:block;padding:10px 18px;font-size:15px;white-space:nowrap}
+header .links .dd-menu a:hover{background:rgba(247,147,26,.08)}
+header .links .dd.show .dd-menu{display:block}
+@media (hover:hover){header:not(.open) .links .dd:hover .dd-menu{display:block}header:not(.open) .links .dd:hover .dd-btn{color:#f4f0ea}}
+header.open .links .dd-btn{display:flex;width:100%;justify-content:space-between;padding:12px var(--gut,16px);font-size:17px;text-align:left}
+header.open .links .dd-menu{position:static;min-width:0;padding:0 0 4px;background:none;border:0;border-radius:0;box-shadow:none}
+header.open .links .dd-menu::before{display:none}
+@media (min-width:901px) and (max-width:1180px){header.nav .links,header.fyt-nav .links{gap:18px;margin-left:20px}}
+header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,16px) + 16px);font-size:16px;white-space:normal}
+</style>
 </head>
 <body>
 <header class="fyt-nav" id="top">
@@ -86,8 +106,13 @@ html:root, html:root[data-theme]{
       <span></span><span></span><span></span>
     </button>
     <ul class="links" id="nav-links">
-      <li><a href="guide.html">คู่มือวางแผนการเงินด้วย Bitcoin</a></li>
-      <li><a href="index.html#tools">Tools วางแผนการเงิน</a></li>
+      <li class="dd"><button class="dd-btn" type="button" aria-expanded="false">วางแผนการเงินด้วย Bitcoin <span class="dd-caret" aria-hidden="true"></span></button>
+        <ul class="dd-menu">
+          <li><a href="guide.html">คู่มือวางแผนการเงินด้วย Bitcoin</a></li>
+          <li><a href="index.html#tools">Tools วางแผนการเงิน</a></li>
+          <li><a href="index.html#data">Data</a></li>
+        </ul>
+      </li>
       <li><a href="index.html#articles">บทความ</a></li>
       <li><a href="course.html">คอร์ส</a></li>
       <li><a href="index.html#about">เกี่ยวกับ</a></li>
@@ -731,6 +756,18 @@ html:root, html:root[data-theme]{
     if(j&&j.record&&j.record.inputs){unlock();try{localStorage.setItem(KEY,id);}catch(e){}}
     else if(j===null&&!fromUrl){try{localStorage.removeItem(KEY);}catch(e){}}
   }).catch(function(){});
+})();
+</script>
+<script id="fyt-dd-js">
+(function(){
+  var dds=[].slice.call(document.querySelectorAll('header .links .dd'));
+  function shut(except){dds.forEach(function(d){if(d!==except){d.classList.remove('show');d.querySelector('.dd-btn').setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(dd){
+    var b=dd.querySelector('.dd-btn');
+    b.addEventListener('click',function(e){e.stopPropagation();var on=dd.classList.toggle('show');b.setAttribute('aria-expanded',String(on));shut(dd);});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.dd'))shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});
 })();
 </script>
 </body>
