@@ -254,6 +254,20 @@
     .coin img{animation:none}
     *{transition:none !important}
   }
+
+  /* ---------- SECTION CARDS (articles, tools): same look as the course card ---------- */
+  .section.sec-card{width:calc(100% - 2*var(--gut));max-width:calc(var(--max) - 2*var(--gut));margin:76px auto 0;
+    padding:clamp(20px,5vw,56px);border:1px solid rgba(247,147,26,.35);border-radius:22px;
+    background:radial-gradient(90% 60% at 100% 0%, rgba(247,147,26,.12), transparent 58%), var(--bg-2)}
+  .sec-card .post,.sec-card .item,.sec-card .step,.sec-card .tabs{background:var(--bg)}
+  .sec-card .post:hover,.sec-card a.item:hover,.sec-card a.step:hover{background:var(--bg-3)}
+  @media (max-width:480px){
+    .sec-card .actions .btn{padding:13px 16px;font-size:15.5px}
+  }
+  @media (max-width:400px){
+    .section.sec-card{padding:22px 16px}
+    .sec-card .actions .btn{padding:12px 14px;font-size:15px}
+  }
 </style>
 <!-- seo:start -->
 <link rel="canonical" href="https://freeyourtimebitcoin.cashualme.com/">
@@ -342,7 +356,7 @@
   </section>
 
   <!-- 2) บทความจาก cashualme.com — รายการข้างล่างคือค่าตั้งต้น สคริปต์ท้ายหน้าจะดึงเรื่องล่าสุดมาแทนให้เอง -->
-  <section class="section" id="articles">
+  <section class="section sec-card" id="articles">
     <p class="sec-tag">บทความจาก Cashual Me</p>
     <h2 class="sec-title">บทความที่จะมี Update เกี่ยวกับการเงิน Bitcoin หรืออื่นๆ</h2>
     <p class="sec-lede">ติดตามได้ที่ Cashual Me</p>
@@ -399,7 +413,7 @@
   </section>
 
   <!-- 3) เครื่องมือทั้งหมดในที่เดียว: วางแผนเกษียณ 4 ขั้น + แยกตาม Part 1–4 -->
-  <section class="section" id="tools">
+  <section class="section sec-card" id="tools">
     <p class="sec-tag">เครื่องมือ</p>
     <h2 class="sec-title">เครื่องมือวางแผนการเงิน</h2>
     <p class="sec-lede">4 คำถาม เรียงตามลำดับที่ควรคิด เริ่มจากข้อ 1 หรือกระโดดไปข้อที่ตรงกับคำถามของคุณได้เลย</p>
