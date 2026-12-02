@@ -233,8 +233,14 @@ footer.site-foot{margin-top:56px;border-top:1px solid var(--line);padding:0;font
 .wl-opt{font-weight:400;opacity:.75}
 .wl-check{display:flex;gap:8px;align-items:flex-start;font-size:14px}.wl-check input{margin-top:4px}
 .wl-btns{display:flex;flex-wrap:wrap;gap:8px}.wl-btns a.btn{text-decoration:none;display:inline-flex;align-items:center}
-.wl-qc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:12px 16px;border:1px solid var(--orange);border-radius:12px;background:var(--orange-soft);text-decoration:none;color:var(--bright);font-size:15px}
-.wl-qc b{color:var(--orange);white-space:nowrap}.wl-qc:hover{filter:brightness(1.15)}
+.wl-qc{display:flex;align-items:center;gap:14px 16px;padding:18px 20px;border:2px solid var(--orange);border-radius:16px;background:linear-gradient(100deg,rgba(247,147,26,.24),rgba(247,147,26,.08));box-shadow:0 0 0 4px rgba(247,147,26,.10),0 10px 30px rgba(247,147,26,.14);text-decoration:none;color:var(--bright);transition:transform .15s}
+.qc-ico{flex:none;width:46px;height:46px;border-radius:50%;background:var(--orange);color:#1a1206;display:grid;place-items:center;font-size:24px}
+.qc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.qc-txt strong{font-size:19px;font-weight:800;color:var(--bright)}
+.qc-txt small{font-size:15.5px;color:#e6ded3;line-height:1.45}
+.wl-qc b{flex:none;padding:11px 18px;border-radius:999px;background:var(--orange);color:#1a1206;font-size:16px;font-weight:800;white-space:nowrap}
+.wl-qc:hover{transform:translateY(-1px)}
+@media (max-width:560px){.wl-qc{flex-wrap:wrap;padding:16px}.qc-ico{width:40px;height:40px;font-size:21px}.qc-txt{flex-basis:calc(100% - 56px)}.wl-qc b{flex:1 1 100%;text-align:center}}.wl-qc:hover{filter:brightness(1.15)}
 .wl-buy{margin-top:auto;padding-top:16px}.wl-buy .btn{width:100%;justify-content:center}
 .paid-ok{font-size:15px;color:var(--orange);font-weight:600}
 .tiles .tile>.label{min-height:3.5em}
@@ -352,7 +358,7 @@ details.ch-fold>section>.sec-head h2{display:none}
       <div class="label">Free Your Time Map · <span class="testtag">เปิดขายแล้ว</span></div>
       <h1><span style="white-space:nowrap">Freeyourtime <span style="color:var(--orange)">"MAP"</span></span></h1>
       <p class="wl-lead">มา Check กันว่า คุณ "ใช้เวลาของคุณ" ได้หรือยัง</p>
-      <a class="wl-qc" style="margin-top:14px" href="/retirement-quick-check"><span>ยังไม่แน่ใจ? เช็กเร็วฟรีก่อน ว่าต้องมีเงินเท่าไหร่ถึง "พอเพียง"</span><b>เช็กเลย →</b></a>
+      <a class="wl-qc" style="margin-top:18px" href="/retirement-quick-check"><span class="qc-ico" aria-hidden="true">⏱</span><span class="qc-txt"><strong>ยังไม่แน่ใจ? Check Free</strong><small>ให้รู้ว่าการเงินปัจจุบัน สามารถ Freetime ได้เมื่อไหร่</small></span><b>ตรงนี้ได้เลย →</b></a>
     </div>
     <p class="wl-pick">ถ้าอยากได้แผนละเอียดเพิ่ม เลือกแผนตามนี้ได้เลย</p>
     <ul>
