@@ -73,7 +73,7 @@
   .nav.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .nav.open .menu-btn span:nth-child(2){opacity:0}
   .nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  @media (max-width:1180px){
+  @media (max-width:900px){
     .menu-btn{display:grid}
     .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.55);padding:6px 0 10px}
     .nav.open .links{display:flex}
@@ -268,6 +268,8 @@
     .section.sec-card{padding:22px 16px}
     .sec-card .actions .btn{padding:12px 14px;font-size:15px}
   }
+  .items .item-wide{grid-column:1/-1}
+  .hero-live{margin:0 0 18px}
 </style>
 <!-- seo:start -->
 <link rel="canonical" href="https://freeyourtimebitcoin.cashualme.com/">
@@ -306,6 +308,41 @@
 }
 </script>
 <!-- seo:end -->
+<style id="fyt-dd">
+/* "วางแผนการเงินด้วย Bitcoin" menu group: dropdown on desktop, fold-out list in the phone menu */
+header .links .dd{position:relative}
+header .links .dd-btn{font:inherit;font-size:15.5px;font-weight:500;color:#a0978f;background:none;border:0;padding:0;margin:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+header .links .dd-btn:hover,header .links .dd.show .dd-btn{color:#f4f0ea}
+header .links .dd-caret{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;flex:none}
+header .links .dd.show .dd-caret{transform:translateY(2px) rotate(-135deg)}
+header .links .dd-menu{display:none;position:absolute;top:calc(100% + 12px);left:-14px;z-index:60;list-style:none;margin:0;padding:8px 0;min-width:270px;background:#151311;border:1px solid rgba(247,147,26,.28);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+header .links .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+header .links .dd-menu li{display:block}
+header .links .dd-menu a{display:block;padding:10px 18px;font-size:15px;white-space:nowrap}
+header .links .dd-menu a:hover{background:rgba(247,147,26,.08)}
+header .links .dd.show .dd-menu{display:block}
+@media (hover:hover){header:not(.open) .links .dd:hover .dd-menu{display:block}header:not(.open) .links .dd:hover .dd-btn{color:#f4f0ea}}
+header.open .links .dd-btn{display:flex;width:100%;justify-content:space-between;padding:12px var(--gut,16px);font-size:17px;text-align:left}
+header.open .links .dd-menu{position:static;min-width:0;padding:0 0 4px;background:none;border:0;border-radius:0;box-shadow:none}
+header.open .links .dd-menu::before{display:none}
+@media (min-width:901px) and (max-width:1180px){header.nav .links,header.fyt-nav .links{gap:18px;margin-left:20px}}
+header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,16px) + 16px);font-size:16px;white-space:normal}
+</style>
+<style id="live-btc-css">
+.live-btc{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:8px 14px;border:1px solid rgba(247,147,26,.4);border-radius:999px;background:rgba(11,10,9,.7);color:#f4f0ea;text-decoration:none;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums}
+.live-btc .lb-dot{width:8px;height:8px;border-radius:50%;background:#6b645d;flex:none}
+.live-btc.on .lb-dot{background:#3fb950;box-shadow:0 0 0 0 rgba(63,185,80,.6);animation:lbPulse 2s infinite}
+@keyframes lbPulse{70%{box-shadow:0 0 0 7px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+@media (prefers-reduced-motion:reduce){.live-btc.on .lb-dot{animation:none}}
+.live-btc .lb-sym{font-weight:700;color:#f7931a}
+.live-btc .lb-usd{font-weight:700;font-family:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace}
+.live-btc .lb-thb{color:#a0978f;font-family:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace}
+.live-btc .lb-chg{font-weight:600;font-size:13px}
+.live-btc .lb-chg.up{color:#3fb950}.live-btc .lb-chg.dn{color:#f85149}
+.live-btc .lb-usd.flash{animation:lbFlash .6s}
+@keyframes lbFlash{0%{color:#f7931a}100%{color:inherit}}
+@media (max-width:480px){.live-btc{border-radius:14px;padding:8px 12px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
@@ -320,8 +357,13 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="links" id="nav-links">
-      <li><a href="guide.html">คู่มือวางแผนการเงินด้วย Bitcoin</a></li>
-      <li><a href="#tools">Tools วางแผนการเงิน</a></li>
+      <li class="dd"><button class="dd-btn" type="button" aria-expanded="false">วางแผนการเงินด้วย Bitcoin <span class="dd-caret" aria-hidden="true"></span></button>
+        <ul class="dd-menu">
+          <li><a href="guide.html">คู่มือวางแผนการเงินด้วย Bitcoin</a></li>
+          <li><a href="#tools">Tools วางแผนการเงิน</a></li>
+          <li><a href="#data">Data</a></li>
+        </ul>
+      </li>
       <li><a href="#articles">บทความ</a></li>
       <li><a href="#course">คอร์ส</a></li>
       <li><a href="#about">เกี่ยวกับ</a></li>
@@ -336,6 +378,7 @@
   <section class="hero">
     <div class="hero-in">
       <div class="hero-text">
+        <div class="hero-live"><div class="live-btc" role="status" aria-live="off" title="ราคาสดจาก Binance"><span class="lb-dot" aria-hidden="true"></span><span class="lb-sym">BTC</span><span class="lb-usd">กำลังโหลด…</span><span class="lb-thb"></span><span class="lb-chg"></span></div></div>
         <p class="eyebrow">Free your time with system (Bitcoin)</p>
         <h1>เงินคือเครื่องมือ<br>สะสม<span class="hl">“เวลา”</span></h1>
         <p class="tagline">
@@ -438,30 +481,6 @@
           <span class="d">ย้อนดู 5 ปี มองไป 20 ปี เงินก้อนเดิมซื้อของได้น้อยลงแค่ไหน</span>
           <span class="go">เปิดเครื่องมือ →</span>
         </a>
-        <a class="item" href="guide.html#s1">
-          <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-3-12-3-17-2v28c5-1 12-1 17 2 5-3 12-3 17-2V10c-5-1-12-1-17 2z"/><path d="M24 12v28" opacity=".6"/><path d="M29 19h7M29 25h7" stroke="#f7931a"/></svg><span class="kind read">คู่มือ</span></span>
-          <span class="t">คนไทย 61% วางแผนเกษียณ แต่ทำได้ตามแผนแค่ 15.7%</span>
-          <span class="d">กลุ่มที่ทำได้ทำอะไรต่างออกไป และทำไมเงินเฟ้อ 2–3% ถึงต่ำไป</span>
-          <span class="go">อ่านในคู่มือ →</span>
-        </a>
-        <a class="item" href="guide.html#s3">
-          <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-3-12-3-17-2v28c5-1 12-1 17 2 5-3 12-3 17-2V10c-5-1-12-1-17 2z"/><path d="M24 12v28" opacity=".6"/><path d="M29 19h7M29 25h7" stroke="#f7931a"/></svg><span class="kind read">คู่มือ</span></span>
-          <span class="t">เงินเฟ้อจริง ไม่ได้มีแค่ตัวเลข CPI</span>
-          <span class="d">ทำไมเงินใหม่ไม่ได้มาถึงทุกคนพร้อมกัน</span>
-          <span class="go">อ่านในคู่มือ →</span>
-        </a>
-        <a class="item" href="guide.html#s4">
-          <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-3-12-3-17-2v28c5-1 12-1 17 2 5-3 12-3 17-2V10c-5-1-12-1-17 2z"/><path d="M24 12v28" opacity=".6"/><path d="M29 19h7M29 25h7" stroke="#f7931a"/></svg><span class="kind read">คู่มือ</span></span>
-          <span class="t">เงินออม ไม่เท่ากับ เงินลงทุน</span>
-          <span class="d">ถามคำถามให้ถูก ก่อนเอาเงินไปวาง</span>
-          <span class="go">อ่านในคู่มือ →</span>
-        </a>
-        <a class="item" href="guide.html#s5">
-          <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-3-12-3-17-2v28c5-1 12-1 17 2 5-3 12-3 17-2V10c-5-1-12-1-17 2z"/><path d="M24 12v28" opacity=".6"/><path d="M29 19h7M29 25h7" stroke="#f7931a"/></svg><span class="kind read">คู่มือ</span></span>
-          <span class="t">Bitcoin ถูกออกแบบมาให้เก็บมูลค่า</span>
-          <span class="d">มาแทนที่เก็บเงินออม ไม่ได้มาแทนการลงทุน</span>
-          <span class="go">อ่านในคู่มือ →</span>
-        </a>
       </div>
     </div>
 
@@ -524,12 +543,6 @@
           <span class="d">เทียบให้เห็นภาพ หลังกันเงินสำรองฉุกเฉินแล้ว</span>
           <span class="go">เปิดเครื่องมือ →</span>
         </a>
-        <a class="item" href="guide.html#s6">
-          <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-3-12-3-17-2v28c5-1 12-1 17 2 5-3 12-3 17-2V10c-5-1-12-1-17 2z"/><path d="M24 12v28" opacity=".6"/><path d="M29 19h7M29 25h7" stroke="#f7931a"/></svg><span class="kind read">คู่มือ</span></span>
-          <span class="t">หนี้ในระบบ Fiat มูลค่าลดลงเรื่อยๆ</span>
-          <span class="d">หนี้แบบไหนควรจัดการยังไง และโปะบ้านจำเป็นไหม</span>
-          <span class="go">อ่านในคู่มือ →</span>
-        </a>
         <div class="item soon">
           <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="16" stroke-dasharray="3 4"/><path d="M24 15v9l6 4" stroke="#f7931a"/></svg><span class="kind soon">เร็วๆ นี้</span></span>
           <span class="t">ลงเงินก้อนเดียว หรือ ทยอยซื้อ</span>
@@ -579,31 +592,22 @@
           <span class="d">แต่ละวัย ป่วยได้ไม่เกินเท่าไหร่ ถึงจะเทียบเท่าทำประกัน</span>
           <span class="go">เปิดเครื่องมือ →</span>
         </a>
-        <a class="item" href="guide.html#s7">
-          <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-3-12-3-17-2v28c5-1 12-1 17 2 5-3 12-3 17-2V10c-5-1-12-1-17 2z"/><path d="M24 12v28" opacity=".6"/><path d="M29 19h7M29 25h7" stroke="#f7931a"/></svg><span class="kind read">คู่มือ</span></span>
-          <span class="t">ขาย หรือ กู้: Buy · Borrow · Die</span>
-          <span class="d">แนวคิดกู้แทนขาย และเกณฑ์ LTV ที่ใช้ตัดสิน</span>
-          <span class="go">อ่านในคู่มือ →</span>
-        </a>
-        <a class="item" href="guide.html#s2">
-          <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-3-12-3-17-2v28c5-1 12-1 17 2 5-3 12-3 17-2V10c-5-1-12-1-17 2z"/><path d="M24 12v28" opacity=".6"/><path d="M29 19h7M29 25h7" stroke="#f7931a"/></svg><span class="kind read">คู่มือ</span></span>
-          <span class="t">เงินสำรองและประกัน</span>
-          <span class="d">กันไม่ให้ "เวลา" ที่สะสมมาหายไป</span>
-          <span class="go">อ่านในคู่มือ →</span>
-        </a>
-        <a class="item" href="guide.html#s8">
-          <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-3-12-3-17-2v28c5-1 12-1 17 2 5-3 12-3 17-2V10c-5-1-12-1-17 2z"/><path d="M24 12v28" opacity=".6"/><path d="M29 19h7M29 25h7" stroke="#f7931a"/></svg><span class="kind read">คู่มือ</span></span>
-          <span class="t">เก็บเอง: เรื่องที่ต้องศึกษาก่อน</span>
-          <span class="d">คิดแบบเลือกตู้เซฟ และเริ่มยังไงถ้ายังไม่เคยทำ</span>
-          <span class="go">อ่านในคู่มือ →</span>
-        </a>
-        <a class="item" href="guide.html#s9">
-          <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-3-12-3-17-2v28c5-1 12-1 17 2 5-3 12-3 17-2V10c-5-1-12-1-17 2z"/><path d="M24 12v28" opacity=".6"/><path d="M29 19h7M29 25h7" stroke="#f7931a"/></svg><span class="kind read">คู่มือ</span></span>
-          <span class="t">ความเสี่ยงที่ต้องยอมรับ</span>
-          <span class="d">เรื่องที่ต้องรู้และยอมรับได้ ก่อนเริ่มเก็บ Bitcoin</span>
-          <span class="go">อ่านในคู่มือ →</span>
-        </a>
       </div>
+    </div>
+  </section>
+
+  <!-- 3.5) Data ที่ควรดู: ข้อมูลอัปเดตทุกวัน ไว้ประกอบการวางแผน -->
+  <section class="section sec-card" id="data">
+    <p class="sec-tag">Data</p>
+    <h2 class="sec-title">Data ที่ควรดู ก่อนวางแผนด้วย Bitcoin</h2>
+    <p class="sec-lede">ตัวเลขจากราคาจริง อัปเดตทุกวัน ไว้ดูประกอบการตัดสินใจ ไม่ใช่การคาดการณ์</p>
+    <div class="items">
+      <a class="item item-wide" href="/bitcoin-risk-data">
+        <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v32h36" opacity=".45"/><path d="M12 34V24M20 34V18M28 34V26M36 34V12" stroke="#f7931a"/><path d="M10 14l8 6 8-8 10 4" opacity=".7"/></svg><span class="kind tool">อัปเดตทุกวัน</span></span>
+        <span class="t">Bitcoin เทียบความเสี่ยงกับสินทรัพย์อื่น</span>
+        <span class="d">Sharpe, Sortino, Calmar และการร่วงลึกสุด เทียบกับหุ้นสหรัฐ ทองคำ หุ้นไทย และพันธบัตร ย้อนหลัง 1, 4 และ 10 ปี</span>
+        <span class="go">ดู Data →</span>
+      </a>
     </div>
   </section>
 
@@ -724,6 +728,62 @@
       })
       .catch(function(){ /* ใช้รายการที่ฝังไว้ */ });
   }
+})();
+</script>
+<script id="fyt-dd-js">
+(function(){
+  var dds=[].slice.call(document.querySelectorAll('header .links .dd'));
+  function shut(except){dds.forEach(function(d){if(d!==except){d.classList.remove('show');d.querySelector('.dd-btn').setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(dd){
+    var b=dd.querySelector('.dd-btn');
+    b.addEventListener('click',function(e){e.stopPropagation();var on=dd.classList.toggle('show');b.setAttribute('aria-expanded',String(on));shut(dd);});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.dd'))shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});
+})();
+</script>
+<script id="live-btc-js">
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.live-btc'));
+  if(!chips.length) return;
+  var st={usd:null,usdO:null,thb:null};
+  var fmt=function(v,d){return Number(v).toLocaleString('en-US',{maximumFractionDigits:d||0});};
+  function paint(){
+    if(st.usd==null) return;
+    var chg=st.usdO?(st.usd/st.usdO-1)*100:null;
+    chips.forEach(function(c){
+      var u=c.querySelector('.lb-usd'), t=c.querySelector('.lb-thb'), g=c.querySelector('.lb-chg');
+      var txt='$'+fmt(st.usd);
+      if(u.textContent!==txt){u.textContent=txt;u.classList.remove('flash');void u.offsetWidth;u.classList.add('flash');}
+      t.textContent=st.thb!=null?'฿'+fmt(st.thb):'';
+      if(chg!=null){g.textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% 24 ชม.';g.className='lb-chg '+(chg>=0?'up':'dn');}
+      c.classList.add('on');
+    });
+  }
+  function rest(){
+    fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22BTCTHB%22%5D').then(function(r){return r.json();}).then(function(a){
+      a.forEach(function(x){if(x.symbol==='BTCUSDT'){st.usd=+x.lastPrice;st.usdO=+x.openPrice;}if(x.symbol==='BTCTHB')st.thb=+x.lastPrice;});
+      paint();
+    }).catch(function(){});
+  }
+  var ws=null, tries=0, poll=null;
+  function live(){
+    try{ws=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcusdt@miniTicker/btcthb@miniTicker');}catch(e){ws=null;}
+    if(!ws){ if(!poll) poll=setInterval(rest,30000); return; }
+    ws.onmessage=function(e){
+      try{var m=JSON.parse(e.data),d=m.data;
+        if(m.stream==='btcusdt@miniTicker'){st.usd=+d.c;st.usdO=+d.o;}
+        else if(m.stream==='btcthb@miniTicker'){st.thb=+d.c;}
+        tries=0; paint();
+      }catch(err){}
+    };
+    ws.onclose=function(){ chips.forEach(function(c){c.classList.remove('on');}); if(document.hidden) return; tries++; if(tries>3){ if(!poll) poll=setInterval(rest,30000); return; } setTimeout(live,3000*tries); };
+  }
+  rest(); live();
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ if(ws) ws.close(); }
+    else { rest(); if(!ws||ws.readyState>1){ tries=0; live(); } }
+  });
 })();
 </script>
 </body>

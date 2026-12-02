@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitcoin เทียบความเสี่ยงกับสินทรัพย์อื่น — Data ที่ควรดู</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="fyt-theme">
+/* ===== FreeyourtimeBitcoin: ธีมเดียวกับหน้าแรก ===== */
+html body{padding-top:0!important;background:#0b0a09!important;color:#d9d3cb;font-family:'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif!important}
+html body .font-sans{font-family:'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif!important}
+.fyt-nav{position:sticky;top:0;z-index:1000;background:rgba(11,10,9,.86);backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid #24211e;line-height:1.6;font-family:'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif}
+.fyt-nav *{box-sizing:border-box}
+.fyt-nav .nav-in{max-width:1080px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fyt-nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f4f0ea;font-weight:700;font-size:17px;white-space:nowrap}
+.fyt-nav .brand .mk{width:30px;height:30px;border-radius:50%;background:#f7931a;color:#1a1206;display:grid;place-items:center;font-size:17px;line-height:1;flex:none}
+.fyt-nav .brand b{color:#f7931a;font-weight:700}
+.fyt-nav .links{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0}
+.fyt-nav .links a{text-decoration:none;color:#a0978f;font-size:15.5px;font-weight:500;transition:color .2s}
+.fyt-nav .links a:hover{color:#f4f0ea}
+.fyt-nav .links .start{color:#f7931a}
+.fyt-nav .links .map{color:#f7931a;font-weight:700;border:1px solid #f7931a;border-radius:999px;padding:7px 16px;white-space:nowrap}
+.fyt-nav .links .map:hover{background:#f7931a;color:#1a1206}.fyt-nav .links{gap:24px}.fyt-nav .links a{white-space:nowrap}
+.fyt-nav .menu-btn{display:none;width:42px;height:42px;border:1px solid #34302b;border-radius:10px;background:transparent;cursor:pointer;place-content:center;gap:5px;padding:0}
+.fyt-nav .menu-btn span{display:block;width:18px;height:2px;background:#f4f0ea;border-radius:2px;transition:transform .2s,opacity .2s}
+.fyt-nav.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.fyt-nav.open .menu-btn span:nth-child(2){opacity:0}
+.fyt-nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+  .fyt-nav .menu-btn{display:grid}
+  .fyt-nav .links .map-li{order:-1}
+  .fyt-nav .links .map{border:0;border-radius:0;padding:12px 16px}
+  .fyt-nav .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0b0a09;border-bottom:1px solid #24211e;box-shadow:0 18px 40px rgba(0,0,0,.55);padding:6px 0 10px}
+  .fyt-nav.open .links{display:flex}
+  .fyt-nav .links a{display:block;padding:12px 16px;font-size:17px}
+}
+@media (max-width:640px){ .fyt-nav .nav-in{padding:0 16px} }
+.fyt-head{position:relative;isolation:isolate;border-bottom:1px solid #24211e;margin-bottom:24px;font-family:'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif}
+.fyt-head::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(50% 80% at 85% 30%, rgba(247,147,26,.14), transparent 65%)}
+.fyt-head .in{max-width:1080px;margin:0 auto;padding:44px 24px 32px}
+.fyt-head .eyebrow{margin:0 0 10px;font-size:13px;font-weight:600;color:#f7931a}
+.fyt-head h1{margin:0;font-family:'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:600;color:#f4f0ea;font-size:clamp(28px,4.6vw,42px);line-height:1.3;letter-spacing:0;background:none;-webkit-text-fill-color:currentColor}
+.fyt-head .sub{margin:12px 0 0;font-size:17px;line-height:1.7;color:#d9d3cb;max-width:38em}
+@media (max-width:640px){ .fyt-head .in{padding:32px 16px 24px} }
+.fyt-foot{border-top:1px solid #24211e;margin-top:40px;font-family:'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif}
+.fyt-foot div{max-width:1080px;margin:0 auto;padding:28px 24px 40px;font-size:14px;line-height:1.7;color:#766e66}
+.fyt-foot a{color:#a0978f}
+@media print{ .fyt-nav,.fyt-head,.fyt-foot{display:none!important} }
+
+html:root, html:root[data-theme]{
+  --bg:#0b0a09; --surface:#121110; --surface-2:#191715;
+  --ink:#f4f0ea; --ink-2:#a0978f; --ink-3:#766e66;
+  --border:#24211e; --border-2:#34302b;
+  --accent:#f7931a; --accent-2:#ffa739; --accent-soft:rgba(247,147,26,.11);
+  --grid:rgba(255,255,255,.06);
+  --good:#8fd19e; --good-bg:rgba(110,190,125,.12);
+  --warn:#ffc477; --warn-bg:rgba(247,147,26,.13);
+  --bad:#ff9b9b; --bad-bg:rgba(230,90,90,.13);
+  --sans:'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme:dark;
+}
+#theme{display:none!important}
+
+/* หัวข้อเดิมของหน้า (มีหัวข้อใหม่ด้านบนแทน) */
+.wrap > header.top{display:none!important}
+</style>
+<meta name="description" content="Bitcoin เทียบกับหุ้นสหรัฐ ทองคำ หุ้นไทย และพันธบัตร ด้วย Sharpe, Sortino, Calmar และการร่วงลึกสุด คำนวณใหม่ทุกวันจากราคาปิดจริง">
+<link rel="canonical" href="https://freeyourtimebitcoin.cashualme.com/bitcoin-risk-data">
+<meta name="author" content="Juice Sakkasem">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreeyourtimeBitcoin">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://freeyourtimebitcoin.cashualme.com/bitcoin-risk-data">
+<meta property="og:title" content="Bitcoin เทียบความเสี่ยงกับสินทรัพย์อื่น">
+<meta property="og:description" content="Sharpe, Sortino, Calmar และการร่วงลึกสุด เทียบ 5 สินทรัพย์ อัปเดตทุกวัน">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{--mono:ui-monospace,"SF Mono","Cascadia Code","Segoe UI Mono",Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+  [hidden]{display:none!important}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 40px;line-height:1.6}
+  @media (max-width:640px){.wrap{padding:0 16px 32px}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+  @media (max-width:480px){.card{padding:16px 14px}}
+  h2{margin:0 0 4px;font-size:18px;font-weight:600;color:var(--ink)}
+  .sub{margin:0 0 14px;font-size:13.5px;color:var(--ink-2)}
+  .note{margin:10px 0 0;font-size:12.5px;color:var(--ink-3)}
+  #status{margin:0 0 14px}
+  .seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--border);border-radius:999px;background:var(--surface);margin:0 0 10px}
+  .seg button{font:inherit;font-size:14.5px;font-weight:600;color:var(--ink-2);background:transparent;border:0;border-radius:999px;padding:7px 18px;cursor:pointer}
+  .seg button.on{background:var(--accent);color:#1a1206}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+  @media (max-width:760px){.tiles{grid-template-columns:minmax(0,1fr)}}
+  .tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+  .tile .lb{font-size:13px;color:var(--ink-2)}
+  .tile .big{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--ink);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .tile.main .big{color:var(--accent)}
+  .tile .ex{font-size:12.5px;color:var(--ink-3)}
+  .tscroll{overflow-x:auto;margin-top:8px}
+  .rt{width:100%;border-collapse:collapse;font-size:13.5px}
+  .rt th,.rt td{padding:9px 10px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rt th:first-child,.rt td:first-child{text-align:left;white-space:normal;min-width:150px}
+  .rt thead th{font-size:12px;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--border);line-height:1.35;vertical-align:bottom}
+  .rt tbody td{font-family:var(--mono);border-bottom:1px solid var(--grid)}
+  .rt tbody td:first-child{font-family:var(--sans)}
+  .rt td small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400}
+  .rt th:first-child,.rt td:first-child{position:sticky;left:0;z-index:1;background:var(--surface)}
+  .rt tr.btc td{background:#2a1d0c}
+  @media (max-width:640px){.rt th:first-child,.rt td:first-child{min-width:128px;max-width:128px}}
+  .rt tr.btc td:first-child b{color:var(--accent)}
+  .rt td.best{color:var(--good);font-weight:700}
+  .rt td.neg{color:var(--bad)}
+  .defs{margin:10px 0 0}
+  .defs dt{font-weight:700;color:var(--ink);margin-top:12px;font-size:15px}
+  .defs dd{margin:2px 0 0;color:var(--ink-2);font-size:14.5px}
+  .defs a{color:var(--accent)}
+  .how{margin:8px 0 0;padding-left:20px;color:var(--ink-2);font-size:14px}
+  .how li{margin:4px 0}
+</style>
+<style id="fyt-dd">
+/* "วางแผนการเงินด้วย Bitcoin" menu group: dropdown on desktop, fold-out list in the phone menu */
+header .links .dd{position:relative}
+header .links .dd-btn{font:inherit;font-size:15.5px;font-weight:500;color:#a0978f;background:none;border:0;padding:0;margin:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+header .links .dd-btn:hover,header .links .dd.show .dd-btn{color:#f4f0ea}
+header .links .dd-caret{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;flex:none}
+header .links .dd.show .dd-caret{transform:translateY(2px) rotate(-135deg)}
+header .links .dd-menu{display:none;position:absolute;top:calc(100% + 12px);left:-14px;z-index:60;list-style:none;margin:0;padding:8px 0;min-width:270px;background:#151311;border:1px solid rgba(247,147,26,.28);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+header .links .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+header .links .dd-menu li{display:block}
+header .links .dd-menu a{display:block;padding:10px 18px;font-size:15px;white-space:nowrap}
+header .links .dd-menu a:hover{background:rgba(247,147,26,.08)}
+header .links .dd.show .dd-menu{display:block}
+@media (hover:hover){header:not(.open) .links .dd:hover .dd-menu{display:block}header:not(.open) .links .dd:hover .dd-btn{color:#f4f0ea}}
+header.open .links .dd-btn{display:flex;width:100%;justify-content:space-between;padding:12px var(--gut,16px);font-size:17px;text-align:left}
+header.open .links .dd-menu{position:static;min-width:0;padding:0 0 4px;background:none;border:0;border-radius:0;box-shadow:none}
+header.open .links .dd-menu::before{display:none}
+@media (min-width:901px) and (max-width:1180px){header.nav .links,header.fyt-nav .links{gap:18px;margin-left:20px}}
+header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,16px) + 16px);font-size:16px;white-space:normal}
+</style>
+<style id="live-btc-css">
+.live-btc{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:8px 14px;border:1px solid rgba(247,147,26,.4);border-radius:999px;background:rgba(11,10,9,.7);color:#f4f0ea;text-decoration:none;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums}
+.live-btc .lb-dot{width:8px;height:8px;border-radius:50%;background:#6b645d;flex:none}
+.live-btc.on .lb-dot{background:#3fb950;box-shadow:0 0 0 0 rgba(63,185,80,.6);animation:lbPulse 2s infinite}
+@keyframes lbPulse{70%{box-shadow:0 0 0 7px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+@media (prefers-reduced-motion:reduce){.live-btc.on .lb-dot{animation:none}}
+.live-btc .lb-sym{font-weight:700;color:#f7931a}
+.live-btc .lb-usd{font-weight:700;font-family:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace}
+.live-btc .lb-thb{color:#a0978f;font-family:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace}
+.live-btc .lb-chg{font-weight:600;font-size:13px}
+.live-btc .lb-chg.up{color:#3fb950}.live-btc .lb-chg.dn{color:#f85149}
+.live-btc .lb-usd.flash{animation:lbFlash .6s}
+@keyframes lbFlash{0%{color:#f7931a}100%{color:inherit}}
+@media (max-width:480px){.live-btc{border-radius:14px;padding:8px 12px}}
+</style>
+</head>
+<body>
+<header class="fyt-nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="FreeyourtimeBitcoin หน้าแรก">
+      <span class="mk" aria-hidden="true">₿</span>
+      <span>Freeyourtime<b>Bitcoin</b></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="links" id="nav-links">
+      <li class="dd"><button class="dd-btn" type="button" aria-expanded="false">วางแผนการเงินด้วย Bitcoin <span class="dd-caret" aria-hidden="true"></span></button>
+        <ul class="dd-menu">
+          <li><a href="guide.html">คู่มือวางแผนการเงินด้วย Bitcoin</a></li>
+          <li><a href="index.html#tools">Tools วางแผนการเงิน</a></li>
+          <li><a href="index.html#data">Data</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#articles">บทความ</a></li>
+      <li><a href="course.html">คอร์ส</a></li>
+      <li><a href="index.html#about">เกี่ยวกับ</a></li>
+      <li class="map-li"><a class="map" href="/plan/">Freeyourtime "MAP"</a></li>
+    </ul>
+  </div>
+</header>
+<section class="fyt-head">
+  <div class="in">
+    <p class="eyebrow">Data ที่ควรดู</p>
+    <h1>Bitcoin เทียบความเสี่ยงกับสินทรัพย์อื่น</h1>
+    <p class="sub">ผันผวนแค่ไหน เคยร่วงลึกสุดเท่าไหร่ และผลตอบแทนคุ้มกับความเสี่ยงหรือเปล่า คำนวณใหม่ทุกวันจากราคาปิดจริง</p>
+    <div style="margin-top:16px"><div class="live-btc" role="status" aria-live="off" title="ราคาสดจาก Binance"><span class="lb-dot" aria-hidden="true"></span><span class="lb-sym">BTC</span><span class="lb-usd">กำลังโหลด…</span><span class="lb-thb"></span><span class="lb-chg"></span></div></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <!-- Freeyourtime MAP card -->
+  <div class="map-card" style="border:1px solid #f7931a;border-radius:14px;padding:18px 20px;margin:0 0 20px;background:rgba(247,147,26,.07);color:inherit;font-family:inherit;text-align:left">
+    <div style="font-weight:700;font-size:16px;margin:0 0 6px">อยากรู้ว่าความเสี่ยงนี้กระทบแผนของคุณแค่ไหน?</div>
+    <p style="margin:0 0 14px;font-size:14.5px;line-height:1.7;opacity:.85"><b>Freeyourtime "MAP"</b> เอา Bitcoin มารวมกับเงินฝาก หุ้น หนี้ และรายจ่ายของคุณ เทียบ 3 สมมติฐาน และดูผลถ้าต้องขายตอนราคาต่ำ คุยกับ AI ราว 10 นาที</p>
+    <a href="/plan/?src=tool" style="display:inline-block;font-weight:700;font-size:15px;line-height:1.4;padding:10px 22px;border-radius:999px;background:#f7931a;color:#1a1206;text-decoration:none">ทำแผนละเอียด "MAP" 99 บาท →</a>
+  </div>
+
+  <div class="seg" role="group" aria-label="ช่วงเวลา">
+    <button type="button" data-y="1">1 ปี</button>
+    <button type="button" data-y="4" class="on">4 ปี</button>
+    <button type="button" data-y="10">10 ปี</button>
+  </div>
+
+  <p id="status" class="note">กำลังโหลดข้อมูล…</p>
+
+  <div class="tiles" id="tiles" hidden>
+    <div class="tile main"><div class="lb">Bitcoin ตอนนี้ ต่ำกว่าจุดสูงสุด</div><div class="big" id="tDd">–</div><div class="ex" id="tDdEx"></div></div>
+    <div class="tile"><div class="lb">Bitcoin ร่วงลึกสุดในช่วงนี้</div><div class="big" id="tMdd">–</div><div class="ex" id="tMddEx"></div></div>
+    <div class="tile"><div class="lb">Bitcoin Sharpe Ratio ในช่วงนี้</div><div class="big" id="tSh">–</div><div class="ex" id="tShEx"></div></div>
+  </div>
+
+  <section class="card" id="tblCard" hidden>
+    <h2>เทียบกันทั้ง 5 สินทรัพย์</h2>
+    <p class="sub" id="tblSub"></p>
+    <div class="tscroll">
+      <table class="rt">
+        <thead><tr>
+          <th>สินทรัพย์</th>
+          <th>ผลตอบแทน<br>ต่อปี</th>
+          <th>ความผันผวน<br>ต่อปี</th>
+          <th>ร่วงลึกสุด</th>
+          <th>Sharpe</th>
+          <th>Sortino</th>
+          <th>Calmar</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note">สีเขียว = ดีที่สุดในคอลัมน์ (ความผันผวน = ต่ำสุด) · บนมือถือเลื่อนตารางไปทางขวาเพื่อดู Sharpe, Sortino, Calmar · ความหมายของแต่ละตัวอยู่ด้านล่าง</p>
+  </section>
+
+  <section class="card">
+    <h2>แต่ละตัวบอกอะไร และเอาไปใช้วางแผนยังไง</h2>
+    <dl class="defs">
+      <dt>ความผันผวน (Volatility)</dt>
+      <dd>ราคาแกว่งขึ้นลงแรงแค่ไหนในหนึ่งปี ยิ่งสูง ตัวเลขในพอร์ตยิ่งเปลี่ยนเร็ว แต่ตัวนี้ไม่ได้บอกว่าขาดทุนหรือได้กำไร</dd>
+      <dt>ร่วงลึกสุด (Max Drawdown)</dt>
+      <dd>จากจุดสูงสุด เคยลงไปต่ำสุดกี่ % ในช่วงนี้ ตัวนี้สำคัญกับคนที่ต้องขายมาใช้หลังเกษียณ ถ้าต้องขายตอนราคาลงลึก เงินจะหมดเร็วขึ้น จึงควรมีเงินสดสำรองไว้ใช้ช่วงนั้น · <a href="btc-cash-bucket.html">ลองคำนวณเงินสำรอง</a></dd>
+      <dt>Sharpe Ratio</dt>
+      <dd>ผลตอบแทนที่เกินดอกเบี้ยไร้ความเสี่ยง หารด้วยความผันผวน ยิ่งสูง ยิ่งได้ผลตอบแทนคุ้มกับความแกว่งที่ต้องทน ข้อจำกัดคือมันนับการพุ่งขึ้นแรงเป็นความเสี่ยงด้วย</dd>
+      <dt>Sortino Ratio</dt>
+      <dd>เหมือน Sharpe แต่นับเฉพาะตอนราคาลง ไม่ลงโทษการพุ่งขึ้น จึงยุติธรรมกับสินทรัพย์ที่ขึ้นแรงอย่าง Bitcoin มากกว่า</dd>
+      <dt>Calmar Ratio</dt>
+      <dd>ผลตอบแทนต่อปี หารด้วยการร่วงลึกสุด บอกว่าได้ผลตอบแทนคุ้มกับครั้งที่เจ็บที่สุดหรือเปล่า</dd>
+    </dl>
+    <p class="note">ไม่มีตัวไหนตัวเดียวที่บอกได้ทั้งหมด ผมว่าดูคู่กันระหว่าง "ร่วงลึกสุด" กับ "Sortino" จะเห็นภาพสำหรับการวางแผนชัดที่สุด</p>
+  </section>
+
+  <section class="card">
+    <h2>คำนวณยังไง</h2>
+    <ul class="how">
+      <li>ใช้ราคาปิดรายวันย้อนหลัง 1, 4 หรือ 10 ปี นับจากวันล่าสุด ข้อมูลอัปเดตวันละครั้ง</li>
+      <li>ดอกเบี้ยไร้ความเสี่ยงใช้อัตราตั๋วเงินคลังสหรัฐ 3 เดือน (^IRX) เฉลี่ยในช่วงเดียวกัน</li>
+      <li>ผลตอบแทนต่อปีคิดแบบทบต้น (CAGR) · ความผันผวน Sharpe และ Sortino คิดจากผลตอบแทนรายวัน แล้วปรับเป็นต่อปี</li>
+      <li id="assetNotes"></li>
+    </ul>
+  </section>
+</div>
+
+<footer class="fyt-foot"><div>
+  <p>ข้อมูลในอดีต ไม่ใช่การคาดการณ์ และไม่ได้บอกว่าควรซื้อหรือขายอะไร · Bitcoin ผันผวนสูงและมูลค่าอาจลดลงมาก · เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน · ราคาจาก Yahoo Finance</p>
+  <p style="margin-top:8px"><a href="index.html">← กลับหน้าแรก</a> · © 2026 FreeyourtimeBitcoin</p>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var pct=function(v,d){return (v*100).toFixed(d==null?1:d)+"%";};
+  var f2=function(v){return isFinite(v)?v.toFixed(2):"–";};
+  var YR=365.25*864e5, DATA=null, Y=4;
+
+  function unpack(a){var t0=Date.parse(a.start);return a.d.map(function(o,i){return [t0+o*864e5,a.v[i]];});}
+
+  function stats(series,rfSeries,years){
+    var end=series[series.length-1][0], from=end-years*YR;
+    var s=series.filter(function(p){return p[0]>=from;});
+    if(s.length<30) return null;
+    var span=(s[s.length-1][0]-s[0][0])/YR;
+    var r=[];for(var i=1;i<s.length;i++) r.push(s[i][1]/s[i-1][1]-1);
+    var k=r.length/span;
+    var rfv=rfSeries.filter(function(p){return p[0]>=from;}).map(function(p){return p[1];});
+    var rf=rfv.length?rfv.reduce(function(a,b){return a+b;},0)/rfv.length/100:0;
+    var mean=r.reduce(function(a,b){return a+b;},0)/r.length;
+    var sd=Math.sqrt(r.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/(r.length-1));
+    var rfd=rf/k, dn=Math.sqrt(r.reduce(function(a,b){var x=Math.min(b-rfd,0);return a+x*x;},0)/r.length);
+    var peak=s[0][1], mdd=0;
+    s.forEach(function(p){if(p[1]>peak)peak=p[1];var d=p[1]/peak-1;if(d<mdd)mdd=d;});
+    var cagr=Math.pow(s[s.length-1][1]/s[0][1],1/span)-1;
+    return {cagr:cagr, vol:sd*Math.sqrt(k), mdd:mdd, sharpe:(mean*k-rf)/(sd*Math.sqrt(k)), sortino:(mean*k-rf)/(dn*Math.sqrt(k)), calmar:mdd<0?cagr/-mdd:NaN, rf:rf, from:s[0][0], to:s[s.length-1][0]};
+  }
+
+  function nowDd(series){var peak=0;series.forEach(function(p){if(p[1]>peak)peak=p[1];});var last=series[series.length-1];return {dd:last[1]/peak-1, peak:peak, last:last[1]};}
+
+  var thDate=function(t){return new Date(t).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"});};
+
+  function render(){
+    var rf=unpack(DATA.rf), rows=[];
+    DATA.assets.forEach(function(a){var st=stats(a.series,rf,Y);if(st)rows.push({a:a,st:st});});
+    var best={};
+    ["cagr","vol","mdd","sharpe","sortino","calmar"].forEach(function(key){
+      var vals=rows.map(function(x){return x.st[key];}).filter(isFinite);
+      best[key]= key==="vol" ? Math.min.apply(null,vals) : Math.max.apply(null,vals);
+    });
+    var cell=function(x,key,txt){var v=x.st[key];var cls=v===best[key]?' class="best"':(v<0&&key!=="mdd"?' class="neg"':"");return "<td"+cls+">"+txt+"</td>";};
+    $("rows").innerHTML=rows.map(function(x){
+      var s=x.st;
+      return '<tr'+(x.a.id==="btc"?' class="btc"':'')+'><td><b>'+x.a.name+'</b><small>'+x.a.note+'</small></td>'+
+        cell(x,"cagr",pct(s.cagr))+cell(x,"vol",pct(s.vol,0))+cell(x,"mdd",pct(s.mdd,0))+
+        cell(x,"sharpe",f2(s.sharpe))+cell(x,"sortino",f2(s.sortino))+cell(x,"calmar",f2(s.calmar))+'</tr>';
+    }).join("");
+    var b=rows.filter(function(x){return x.a.id==="btc";})[0];
+    if(b){
+      var btc=DATA.assets.filter(function(a){return a.id==="btc";})[0], nd=nowDd(btc.series);
+      $("tDd").textContent=nd.dd>-0.0005?"ที่จุดสูงสุด":pct(nd.dd,0);
+      $("tDdEx").textContent="สูงสุดในข้อมูล "+Math.round(nd.peak).toLocaleString("en-US")+" USD · ล่าสุด "+Math.round(nd.last).toLocaleString("en-US")+" USD";
+      $("tMdd").textContent=pct(b.st.mdd,0);
+      $("tMddEx").textContent="ช่วง "+Y+" ปีล่าสุด";
+      $("tSh").textContent=f2(b.st.sharpe);
+      $("tShEx").textContent="Sortino "+f2(b.st.sortino)+" · Calmar "+f2(b.st.calmar);
+    }
+    $("tblSub").textContent="ช่วง "+thDate(rows[0].st.from)+" – "+thDate(rows[0].st.to)+" · ดอกเบี้ยไร้ความเสี่ยงเฉลี่ย "+pct(rows[0].st.rf,2)+" ต่อปี";
+  }
+
+  document.querySelectorAll(".seg button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll(".seg button").forEach(function(x){x.classList.toggle("on",x===btn);});
+      Y=+btn.getAttribute("data-y"); if(DATA) render();
+    });
+  });
+
+  fetch("/data/market.json").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+    j.assets.forEach(function(a){a.series=unpack(a);});
+    DATA=j;
+    $("assetNotes").textContent="สินทรัพย์ที่ใช้: "+j.assets.map(function(a){return a.name+" ("+a.note+")";}).join(" · ")+" · หุ้นไทยคิดเป็นบาท ที่เหลือเป็น USD";
+    var last=Math.max.apply(null,j.assets.map(function(a){return a.series[a.series.length-1][0];}));
+    $("status").textContent="ข้อมูลถึงวันที่ "+thDate(last)+(j.stale?" (ยังดึงข้อมูลใหม่ไม่ได้ แสดงชุดล่าสุดที่มี)":"");
+    $("tiles").hidden=false; $("tblCard").hidden=false;
+    render();
+  }).catch(function(){ $("status").textContent="ตอนนี้ดึงข้อมูลไม่ได้ ลองใหม่อีกครั้งภายหลังครับ"; });
+})();
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('.fyt-nav'), btn=nav&&nav.querySelector('.menu-btn');
+  if(!btn) return;
+  btn.addEventListener('click',function(){ btn.setAttribute('aria-expanded',String(nav.classList.toggle('open'))); });
+  nav.querySelectorAll('.links a').forEach(function(a){ a.addEventListener('click',function(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }); });
+})();
+</script>
+<script id="fyt-dd-js">
+(function(){
+  var dds=[].slice.call(document.querySelectorAll('header .links .dd'));
+  function shut(except){dds.forEach(function(d){if(d!==except){d.classList.remove('show');d.querySelector('.dd-btn').setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(dd){
+    var b=dd.querySelector('.dd-btn');
+    b.addEventListener('click',function(e){e.stopPropagation();var on=dd.classList.toggle('show');b.setAttribute('aria-expanded',String(on));shut(dd);});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.dd'))shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});
+})();
+</script>
+<script id="live-btc-js">
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.live-btc'));
+  if(!chips.length) return;
+  var st={usd:null,usdO:null,thb:null};
+  var fmt=function(v,d){return Number(v).toLocaleString('en-US',{maximumFractionDigits:d||0});};
+  function paint(){
+    if(st.usd==null) return;
+    var chg=st.usdO?(st.usd/st.usdO-1)*100:null;
+    chips.forEach(function(c){
+      var u=c.querySelector('.lb-usd'), t=c.querySelector('.lb-thb'), g=c.querySelector('.lb-chg');
+      var txt='$'+fmt(st.usd);
+      if(u.textContent!==txt){u.textContent=txt;u.classList.remove('flash');void u.offsetWidth;u.classList.add('flash');}
+      t.textContent=st.thb!=null?'฿'+fmt(st.thb):'';
+      if(chg!=null){g.textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% 24 ชม.';g.className='lb-chg '+(chg>=0?'up':'dn');}
+      c.classList.add('on');
+    });
+  }
+  function rest(){
+    fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22BTCTHB%22%5D').then(function(r){return r.json();}).then(function(a){
+      a.forEach(function(x){if(x.symbol==='BTCUSDT'){st.usd=+x.lastPrice;st.usdO=+x.openPrice;}if(x.symbol==='BTCTHB')st.thb=+x.lastPrice;});
+      paint();
+    }).catch(function(){});
+  }
+  var ws=null, tries=0, poll=null;
+  function live(){
+    try{ws=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcusdt@miniTicker/btcthb@miniTicker');}catch(e){ws=null;}
+    if(!ws){ if(!poll) poll=setInterval(rest,30000); return; }
+    ws.onmessage=function(e){
+      try{var m=JSON.parse(e.data),d=m.data;
+        if(m.stream==='btcusdt@miniTicker'){st.usd=+d.c;st.usdO=+d.o;}
+        else if(m.stream==='btcthb@miniTicker'){st.thb=+d.c;}
+        tries=0; paint();
+      }catch(err){}
+    };
+    ws.onclose=function(){ chips.forEach(function(c){c.classList.remove('on');}); if(document.hidden) return; tries++; if(tries>3){ if(!poll) poll=setInterval(rest,30000); return; } setTimeout(live,3000*tries); };
+  }
+  rest(); live();
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ if(ws) ws.close(); }
+    else { rest(); if(!ws||ws.readyState>1){ tries=0; live(); } }
+  });
+})();
+</script>
+</body>
+</html>
