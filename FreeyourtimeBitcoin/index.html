@@ -192,6 +192,10 @@
   @media (max-width:560px){ .posts{grid-template-columns:1fr;gap:10px} }
   .post{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
   .post:hover{border-color:rgba(247,147,26,.5);background:var(--bg-3)}
+  .post-img{display:block;margin:-20px -20px 6px;aspect-ratio:3/2;overflow:hidden;border-radius:13px 13px 0 0;background:var(--bg-3)}
+  .post-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  .post:hover .post-img img{transform:scale(1.03)}
+  @media (prefers-reduced-motion:reduce){.post-img img{transition:none}.post:hover .post-img img{transform:none}}
   .post-date{font-size:13px;color:var(--text-dim)}
   .post-title{font-size:17px;font-weight:600;line-height:1.55;color:var(--text-bright);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
   .post-go{margin-top:auto;padding-top:6px;font-size:14.5px;font-weight:600;color:var(--orange)}
@@ -419,34 +423,40 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
       </ul>
     </a>
     <div class="posts" id="posts">
-      <a class="post" href="https://cashualme.com/2026/10/03/port-btc-allocation/" target="_blank" rel="noopener">
-        <span class="post-date">3 ต.ค. 2569</span>
-        <span class="post-title">ถ้ามี Port 60/40 อยู่เเล้ว สนใจ bitcoin อยาก allocation มาเท่าไหร่ดี</span>
+      <a class="post" href="https://cashualme.com/2026/12/03/why-bitcoin-needs-collateral-lending/" target="_blank" rel="noopener">
+        <span class="post-img"><img src="https://ottoway050.wordpress.com/wp-content/uploads/2026/12/world-bank-day-20.jpg?w=640" alt="" loading="lazy" decoding="async"></span>
+        <span class="post-date">3 ธ.ค. 2569</span>
+        <span class="post-title">ทำไม Bitcoin ควรมีที่ให้ค้ำกู้?</span>
         <span class="post-go">อ่านบน Cashual Me ↗</span>
       </a>
-      <a class="post" href="https://cashualme.com/2026/10/01/retirement-bitcoin-planing/" target="_blank" rel="noopener">
-        <span class="post-date">1 ต.ค. 2569</span>
-        <span class="post-title">อยากขาย Bitcoin มาใช้ตอนเกษียณ ถอนผิดจังหวะ เงินอาจหมดก่อน</span>
+      <a class="post" href="https://cashualme.com/2026/11/30/how-much-bitcoin-to-retire/" target="_blank" rel="noopener">
+        <span class="post-img"><img src="https://ottoway050.wordpress.com/wp-content/uploads/2026/11/world-bank-day-19.jpg?w=640" alt="" loading="lazy" decoding="async"></span>
+        <span class="post-date">30 พ.ย. 2569</span>
+        <span class="post-title">ต้องมี Bitcoin เท่าไหร่ถึงเกษียณได้? ตัวเลขที่เปลี่ยนคำตอบมากที่สุด ไม่ใช่ราคาวันนี้</span>
         <span class="post-go">อ่านบน Cashual Me ↗</span>
       </a>
-      <a class="post" href="https://cashualme.com/2026/09/30/bitcoin-asset-storefovalue/" target="_blank" rel="noopener">
-        <span class="post-date">30 ก.ย. 2569</span>
-        <span class="post-title">Bitcoin = 0.18% ของสินทรัพย์โลก ตอนนี้ ถ้าเงินย้ายมา Bitcoin “แค่ 5%” จะเป็นยังไง</span>
+      <a class="post" href="https://cashualme.com/2026/11/24/inflation-hard-asset-saving/" target="_blank" rel="noopener">
+        <span class="post-img"><img src="https://ottoway050.wordpress.com/wp-content/uploads/2026/11/world-bank-day-17.jpg?w=640" alt="" loading="lazy" decoding="async"></span>
+        <span class="post-date">24 พ.ย. 2569</span>
+        <span class="post-title">เก็บเงินผิดที่ 10 ปีก็ไม่รวย: เงินเฟ้อกินเงินออมยังไง และ Hard Asset คืออะไร</span>
         <span class="post-go">อ่านบน Cashual Me ↗</span>
       </a>
-      <a class="post" href="https://cashualme.com/2026/09/29/402-digitalcash-bitcoin/" target="_blank" rel="noopener">
-        <span class="post-date">29 ก.ย. 2569</span>
-        <span class="post-title">AI เริ่มจ่ายเงินกันเองแล้ว คุณมี “ทุน Digital” หรือยัง</span>
+      <a class="post" href="https://cashualme.com/2026/11/24/real-estate-and-bitcoin-complement-leon-wankum/" target="_blank" rel="noopener">
+        <span class="post-img"><img src="https://ottoway050.wordpress.com/wp-content/uploads/2026/11/world-bank-day-16.jpg?w=640" alt="" loading="lazy" decoding="async"></span>
+        <span class="post-date">24 พ.ย. 2569</span>
+        <span class="post-title">Bitcoin จะเเก้บ้านแพง? บ้านควรเป็นที่อยู่ ไม่ใช่ที่เก็บเงิน</span>
         <span class="post-go">อ่านบน Cashual Me ↗</span>
       </a>
-      <a class="post" href="https://cashualme.com/2026/09/28/dca-bitcoin-mvrv/" target="_blank" rel="noopener">
-        <span class="post-date">28 ก.ย. 2569</span>
-        <span class="post-title">อยาก DCA Bitcoin ได้เพิ่มมากขึ้น มารู้จัก MVRV</span>
+      <a class="post" href="https://cashualme.com/2026/11/23/thai-retirement-saving-system/" target="_blank" rel="noopener">
+        <span class="post-img"><img src="https://ottoway050.wordpress.com/wp-content/uploads/2026/02/gemini_generated_image_wfs2ptwfs2ptwfs2.png?w=640" alt="" loading="lazy" decoding="async"></span>
+        <span class="post-date">23 พ.ย. 2569</span>
+        <span class="post-title">คนไทยออมแล้ว แต่ทำไมยังเงินไม่พอหลังเกษียณ? ปัญหาคือระบบ ไม่ใช่วินัย</span>
         <span class="post-go">อ่านบน Cashual Me ↗</span>
       </a>
-      <a class="post" href="https://cashualme.com/2026/05/13/strc-bitcoin-saving/" target="_blank" rel="noopener">
-        <span class="post-date">13 พ.ค. 2569</span>
-        <span class="post-title">STRC คืออะไร STRC ให้ 11% ต่อปี – Luna ให้ 20% ต่อปีแล้วพังสองอันนี้ต่างกันยังไง จะพังมั้ย?</span>
+      <a class="post" href="https://cashualme.com/2026/11/22/saylor-six-drivers-bitcoin-adoption-banks/" target="_blank" rel="noopener">
+        <span class="post-img"><img src="https://ottoway050.wordpress.com/wp-content/uploads/2026/11/world-bank-day-15.jpg?w=640" alt="" loading="lazy" decoding="async"></span>
+        <span class="post-date">22 พ.ย. 2569</span>
+        <span class="post-title">สิ่งที่จะทำให้ Bitcoin ไปต่อ ไม่ใช่คนซื้อเพิ่ม แต่เป็นธนาคารที่ยอมให้ค้ำกู้</span>
         <span class="post-go">อ่านบน Cashual Me ↗</span>
       </a>
     </div>
@@ -706,7 +716,7 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
   // ถ้าดึงไม่ได้ หน้าเว็บจะแสดงรายการที่ฝังไว้ใน HTML ตามเดิม
   var box=document.getElementById('posts');
   if(box && window.fetch && window.DOMParser){
-    fetch('https://public-api.wordpress.com/wp/v2/sites/cashualme.com/posts?per_page=6&categories=787711552,36507086&_fields=link,date,title')
+    fetch('https://public-api.wordpress.com/wp/v2/sites/cashualme.com/posts?per_page=6&categories=787711552,36507086&_fields=link,date,title,jetpack_featured_media_url')
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(list){
         if(!Array.isArray(list)) return;
@@ -717,6 +727,13 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
           if(!title) return;
           var a=document.createElement('a');
           a.className='post'; a.href=p.link; a.target='_blank'; a.rel='noopener';
+          var img=p.jetpack_featured_media_url;
+          if(typeof img==='string' && /^https:\/\/[a-z0-9-]+\.(wordpress\.com|wp\.com)\//.test(img)){
+            var w=document.createElement('span'); w.className='post-img';
+            var im=document.createElement('img'); im.src=img+'?w=640'; im.alt=''; im.loading='lazy'; im.decoding='async';
+            im.onerror=function(){ w.remove(); };
+            w.appendChild(im); a.appendChild(w);
+          }
           var d=document.createElement('span'); d.className='post-date';
           var when=new Date(p.date);
           d.textContent=isNaN(when)?'':when.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
