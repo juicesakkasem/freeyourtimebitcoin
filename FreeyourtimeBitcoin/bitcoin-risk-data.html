@@ -120,6 +120,22 @@ html:root, html:root[data-theme]{
   .defs .fx{margin:10px 0 8px;padding:10px 14px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:rgba(247,147,26,.08);color:var(--ink);font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums}
   .defs .fx sup,.defs .ex sup{font-size:.72em;line-height:0}
   .defs .ex{font-size:13.5px;color:var(--ink-3)}
+  .wtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 16px}
+  .wtiles .tile{background:var(--bg)}
+  @media (max-width:760px){.wtiles{grid-template-columns:minmax(0,1fr)}}
+  .wchart{width:100%;min-height:220px}
+  .wchart svg{display:block;max-width:100%}
+  .wchart .gl{stroke:var(--grid);stroke-width:1}
+  .wchart .ty{fill:var(--ink-3);font-size:11px;text-anchor:end;dominant-baseline:middle;font-family:var(--mono)}
+  .wchart .tx{fill:var(--ink-3);font-size:11px;text-anchor:middle;font-family:var(--mono)}
+  .wchart path{fill:none;stroke-linejoin:round}
+  .wchart path.lp{stroke:var(--ink-2);stroke-width:1.3;opacity:.75}
+  .wchart path.lw{stroke:var(--accent);stroke-width:2.4}
+  .wlegend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 4px;font-size:12.5px;color:var(--ink-2)}
+  .wlegend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+  .wlegend i.lp{border-color:var(--ink-2)}
+  .wlegend i.lw{border-color:var(--accent);border-top-width:3px}
+  .wlegend .muted{color:var(--ink-3)}
   .how{margin:8px 0 0;padding-left:20px;color:var(--ink-2);font-size:14px}
   .how li{margin:4px 0}
 </style>
@@ -233,6 +249,36 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
       </table>
     </div>
     <p class="note">สีเขียว = ดีที่สุดในคอลัมน์ (ความผันผวน = ต่ำสุด) · บนมือถือเลื่อนตารางไปทางขวาเพื่อดู Sharpe, Sortino, Calmar · ความหมายของแต่ละตัวอยู่ด้านล่าง</p>
+  </section>
+
+  <section class="card" id="wma200" hidden>
+    <h2>Bitcoin เทียบเส้นเฉลี่ย 200 สัปดาห์ (200WMA)</h2>
+    <p class="sub" id="wSub"></p>
+    <div class="wtiles">
+      <div class="tile"><div class="lb">เส้นเฉลี่ย 200 สัปดาห์</div><div class="big" id="wLine">–</div><div class="ex" id="wLineEx"></div></div>
+      <div class="tile main"><div class="lb">ราคาตอนนี้ เทียบกับเส้น</div><div class="big" id="wGap">–</div><div class="ex" id="wGapEx"></div></div>
+      <div class="tile"><div class="lb">สัปดาห์ที่ราคาปิดต่ำกว่าเส้น</div><div class="big" id="wBelow">–</div><div class="ex" id="wBelowEx"></div></div>
+    </div>
+    <div class="wchart" id="wChart" role="img" aria-label="กราฟราคา Bitcoin รายสัปดาห์ เทียบเส้นเฉลี่ย 200 สัปดาห์"></div>
+    <div class="wlegend"><span><i class="lp"></i>ราคาปิดรายสัปดาห์</span><span><i class="lw"></i>เส้นเฉลี่ย 200 สัปดาห์</span><span class="muted">แกนราคาเป็นแบบ log</span></div>
+
+    <div class="defs">
+      <div class="m">
+        <h3>เส้นนี้คืออะไร</h3>
+        <p>คือราคาเฉลี่ยของ Bitcoin ย้อนหลัง 200 สัปดาห์ หรือราว 4 ปีครับ<br>W ย่อมาจาก Week นะครับ ไม่ใช่ Weighted</p>
+        <p>ลองนึกว่าเป็นต้นทุนเฉลี่ย ของคนที่ทยอยซื้อทุกสัปดาห์มาตลอด 4 ปี<br>ซึ่ง 4 ปีก็ยาวพอๆ กับรอบ halving ของ Bitcoin 1 รอบ<br>ราคาที่ขึ้นหรือลงแรงในช่วงสั้นๆ เลยดึงเส้นนี้ไปได้ไม่มาก</p>
+        <p class="fx">200WMA = ราคาปิดรายสัปดาห์ 200 สัปดาห์ล่าสุด รวมกัน ÷ 200</p>
+        <p class="fx">ห่างจากเส้น = (ราคาล่าสุด ÷ 200WMA) − 1</p>
+        <p class="ex">สมมติเส้นอยู่ที่ 50,000 ราคาวันนี้ 75,000<br>→ 75,000 ÷ 50,000 − 1 = สูงกว่าเส้น 50%</p>
+      </div>
+      <div class="m">
+        <h3>เอาไปใช้วางแผนยังไง</h3>
+        <p>ผมว่าเส้นนี้มีประโยชน์ตอนใส่มูลค่า Bitcoin ลงในแผนเกษียณ</p>
+        <p>ถ้าคิดด้วยราคาวันนี้อย่างเดียว ช่วงที่ราคาขึ้นแรง แผนจะดูดีเกินจริง<br>ลองคิดอีกรอบด้วยราคาเส้น 200 สัปดาห์<br>ถ้าแผนยังพอ แปลว่าแผนไม่ได้พึ่งราคาช่วงที่ดีที่สุด</p>
+        <p>ส่วนช่วงที่ราคาอยู่ใกล้หรือต่ำกว่าเส้น คือช่วงที่คนต้องขายมาใช้เจ็บที่สุด<br>เงินสดสำรองเลยสำคัญครับ <a href="btc-cash-bucket.html">ลองคำนวณเงินสำรอง</a></p>
+      </div>
+    </div>
+    <p class="note">เส้นนี้ดูย้อนหลังอย่างเดียว ไม่ได้บอกว่าราคาจะขึ้นหรือลง และไม่ใช่สัญญาณซื้อขายครับ</p>
   </section>
 
   <section class="card">
@@ -365,6 +411,58 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     $("tblSub").textContent="ช่วง "+thDate(rows[0].st.from)+" – "+thDate(rows[0].st.to)+" · ดอกเบี้ยไร้ความเสี่ยงเฉลี่ย "+pct(rows[0].st.rf,2)+" ต่อปี";
   }
 
+  // 200-week average: last close of each week (Mon–Sun, UTC), then a 200-week simple average
+  function weekly(s){
+    var out=[];
+    s.forEach(function(p){
+      var d=new Date(p[0]), wk=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-((d.getUTCDay()+6)%7));
+      if(out.length&&out[out.length-1].wk===wk) out[out.length-1].p=p; else out.push({wk:wk,p:p});
+    });
+    return out.map(function(o){return o.p;});
+  }
+  function wmaRows(w,n){
+    var r=[],sum=0;
+    for(var i=0;i<w.length;i++){ sum+=w[i][1]; if(i>=n) sum-=w[i-n][1]; if(i>=n-1) r.push([w[i][0],sum/n,w[i][1]]); }
+    return r;
+  }
+  var usd=function(v){return "$"+Math.round(v).toLocaleString("en-US");};
+  var WR=null;
+  function drawW(){
+    var box=$("wChart"); if(!WR||!box) return;
+    var W=box.clientWidth||600, H=W<520?220:280, L=W<520?44:54, R=10, T=10, B=26;
+    var lo=Infinity, hi=0;
+    WR.forEach(function(x){lo=Math.min(lo,x[1],x[2]);hi=Math.max(hi,x[1],x[2]);});
+    var ly0=Math.log10(lo*0.9), ly1=Math.log10(hi*1.1), t0=WR[0][0], t1=WR[WR.length-1][0];
+    var X=function(t){return L+(t-t0)/(t1-t0)*(W-L-R);}, Yp=function(v){return T+(ly1-Math.log10(v))/(ly1-ly0)*(H-T-B);};
+    var g="";
+    for(var e=Math.floor(ly0);e<=Math.ceil(ly1);e++)[1,2,5].forEach(function(m){
+      var v=m*Math.pow(10,e); if(v<lo*0.9||v>hi*1.1) return;
+      var y=Yp(v).toFixed(1), lab=v>=1000?(v/1000)+"k":String(v);
+      g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(L-6)+'" y="'+y+'" class="ty">$'+lab+'</text>';
+    });
+    var y0=new Date(t0).getUTCFullYear()+1, y1=new Date(t1).getUTCFullYear();
+    for(var yr=y0;yr<=y1;yr++){ var x=X(Date.UTC(yr,0,1)).toFixed(1); g+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'" class="gl"/><text x="'+x+'" y="'+(H-8)+'" class="tx">'+yr+'</text>'; }
+    var path=function(k){return WR.map(function(x,i){return (i?"L":"M")+X(x[0]).toFixed(1)+" "+Yp(x[k]).toFixed(1);}).join("");};
+    box.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+g+
+      '<path d="'+path(2)+'" class="lp"/><path d="'+path(1)+'" class="lw"/></svg>';
+  }
+  function renderW(btc){
+    WR=wmaRows(weekly(btc.series),200);
+    if(WR.length<10) return;
+    var last=WR[WR.length-1], gap=last[2]/last[1]-1;
+    var below=WR.filter(function(x){return x[2]<x[1];});
+    $("wLine").textContent=usd(last[1]);
+    $("wLineEx").textContent="ราคาปิดล่าสุด "+usd(last[2]);
+    $("wGap").textContent=(gap>=0?"+":"")+pct(gap,0);
+    $("wGapEx").textContent=gap>=0?"สูงกว่าเส้นเฉลี่ย 200 สัปดาห์":"ต่ำกว่าเส้นเฉลี่ย 200 สัปดาห์";
+    $("wBelow").textContent=below.length+" สัปดาห์";
+    $("wBelowEx").textContent="จาก "+WR.length+" สัปดาห์ ตั้งแต่ "+thDate(WR[0][0])+(below.length?" · ล่าสุด "+thDate(below[below.length-1][0]):"");
+    $("wSub").textContent="ราคา USD รายสัปดาห์ ถึงวันที่ "+thDate(last[0])+" · เส้นเริ่มคำนวณได้เมื่อมีข้อมูลครบ 200 สัปดาห์";
+    $("wma200").hidden=false;
+    drawW();
+  }
+  var rsz; window.addEventListener("resize",function(){clearTimeout(rsz);rsz=setTimeout(drawW,150);});
+
   document.querySelectorAll(".seg button").forEach(function(btn){
     btn.addEventListener("click",function(){
       document.querySelectorAll(".seg button").forEach(function(x){x.classList.toggle("on",x===btn);});
@@ -380,6 +478,7 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     $("status").textContent="ข้อมูลถึงวันที่ "+thDate(last)+(j.stale?" (ยังดึงข้อมูลใหม่ไม่ได้ แสดงชุดล่าสุดที่มี)":"");
     $("tiles").hidden=false; $("tblCard").hidden=false;
     render();
+    var wb=j.assets.filter(function(a){return a.id==="btc";})[0]; if(wb) renderW(wb);
   }).catch(function(){ $("status").textContent="ตอนนี้ดึงข้อมูลไม่ได้ ลองใหม่อีกครั้งภายหลังครับ"; });
 })();
 </script>
