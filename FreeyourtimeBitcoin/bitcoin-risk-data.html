@@ -136,6 +136,18 @@ html:root, html:root[data-theme]{
   .wlegend i.lp{border-color:var(--ink-2)}
   .wlegend i.lw{border-color:var(--accent);border-top-width:3px}
   .wlegend .muted{color:var(--ink-3)}
+  .wchart .gl.faint{opacity:.45}
+  .wchart .fut{fill:var(--ink);opacity:.04}
+  .wchart .tf{fill:var(--ink-3);font-size:11px}
+  .wchart path.pp{stroke:var(--accent);stroke-width:1.5}
+  .wchart path.pu{stroke:#a371f7;stroke-width:1.6}
+  .wchart path.pm{stroke:#3fb950;stroke-width:1.6}
+  .wchart path.pl{stroke:#f85149;stroke-width:1.6}
+  .wchart path.dash{stroke-dasharray:5 4;opacity:.8}
+  .wlegend i.pp{border-color:var(--accent)}
+  .wlegend i.pu{border-color:#a371f7}
+  .wlegend i.pm{border-color:#3fb950}
+  .wlegend i.pl{border-color:#f85149}
   .how{margin:8px 0 0;padding-left:20px;color:var(--ink-2);font-size:14px}
   .how li{margin:4px 0}
 </style>
@@ -279,6 +291,42 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
       </div>
     </div>
     <p class="note">เส้นนี้ดูย้อนหลังอย่างเดียว ไม่ได้บอกว่าราคาจะขึ้นหรือลง และไม่ใช่สัญญาณซื้อขายครับ</p>
+  </section>
+
+  <section class="card" id="powerlaw" hidden>
+    <h2>Bitcoin Power Law</h2>
+    <p class="sub" id="pSub"></p>
+    <div class="wtiles">
+      <div class="tile main"><div class="lb">ราคาตอนนี้ อยู่ตรงไหนของช่วง</div><div class="big" id="pPos">–</div><div class="ex">0% = ขอบล่าง · 100% = ขอบบน</div></div>
+      <div class="tile"><div class="lb">ขอบล่างวันนี้</div><div class="big" id="pLo">–</div><div class="ex" id="pLoEx"></div></div>
+      <div class="tile"><div class="lb">ขอบบนวันนี้</div><div class="big" id="pHi">–</div><div class="ex" id="pHiEx"></div></div>
+    </div>
+    <div class="wchart" id="pChart" role="img" aria-label="กราฟ Bitcoin Power Law แกนเวลาและแกนราคาแบบ log ต่อเส้นถึงปี 2040"></div>
+    <div class="wlegend"><span><i class="pp"></i>ราคาปิดรายวัน</span><span><i class="pu"></i>ขอบบน</span><span><i class="pm"></i>เส้นกลาง</span><span><i class="pl"></i>ขอบล่าง</span><span class="muted">เส้นประ = ต่อสูตรออกไป ไม่ใช่ราคาจริง</span></div>
+
+    <div class="defs">
+      <div class="m">
+        <h3>Power Law คืออะไร</h3>
+        <p>ลองเอาราคา Bitcoin มาวาดบนกราฟ ที่ทั้งแกนเวลาและแกนราคาเป็น log<br>ราคาที่ดูขึ้นลงแรงๆ จะเรียงตัวเกือบเป็นเส้นตรงครับ</p>
+        <p>Power Law คือการลากเส้นตรงเส้นนั้น ให้ใกล้ราคาจริงที่สุด<br>แล้วลากขอบบนกับขอบล่าง ขนานกับเส้นกลาง ไปแตะจุดที่ราคาเคยห่างจากเส้นมากที่สุด</p>
+        <p class="fx" id="pFx">ราคา = A × (จำนวนวันนับจาก 3 ม.ค. 2009)<sup>n</sup></p>
+        <p class="fx">ขอบบน / ขอบล่าง = เส้นกลาง × ระยะที่ราคาเคยอยู่เหนือ / ใต้เส้นมากที่สุด</p>
+        <p class="fx">ตำแหน่งในช่วง = (log ราคา − log ขอบล่าง) ÷ (log ขอบบน − log ขอบล่าง)</p>
+        <p class="ex">3 ม.ค. 2009 คือวันที่ Bitcoin บล็อกแรกเกิดขึ้น<br>A กับ n หาจากราคาจริงด้วยวิธี least squares บนแกน log ทุกวันที่ข้อมูลอัปเดต</p>
+      </div>
+      <div class="m">
+        <h3>ส่วนที่เลยวันนี้ไป</h3>
+        <p>เส้นประคือเอาสูตรเดิมต่อออกไปเฉยๆ ครับ<br>ไม่ได้แปลว่าราคาจะวิ่งตามเส้น</p>
+        <p>และเส้นนี้เปลี่ยนได้มาก ตามช่วงข้อมูลที่เลือก<br>หน้านี้ใช้ข้อมูลตั้งแต่ปลายปี 2016 ถ้าใช้ข้อมูลย้อนไปไกลกว่านี้ เส้นจะชันไม่เท่ากัน</p>
+      </div>
+      <div class="m">
+        <h3>เอาไปใช้วางแผนยังไง</h3>
+        <p>ผมว่ากราฟนี้ช่วยให้เห็นว่า ตอนนี้ราคาอยู่ส่วนไหนของช่วงที่เคยเป็นมา</p>
+        <p>ช่วงที่ราคาอยู่ใกล้ขอบล่าง คนที่ DCA อยู่แล้ว เงินเท่าเดิมได้เหรียญมากขึ้น<br>ส่วนคนที่ต้องขายมาใช้ เป็นช่วงที่เจ็บที่สุด</p>
+        <p>แต่ผมไม่เอาเส้นกลางไปเป็นสมมติฐานหลักของแผนเกษียณครับ<br>ถ้าแผนต้องพึ่งให้ราคาวิ่งตามเส้น แผนนั้นเสี่ยง<br>ใน <a href="/plan/?src=tool">Freeyourtime "MAP"</a> เลยเทียบ 3 สมมติฐานการโตแทน</p>
+      </div>
+    </div>
+    <p class="note">กราฟนี้สร้างจากราคาในอดีต ไม่ได้รับประกันว่าราคาจะอยู่ในช่วงนี้ต่อไป และไม่ใช่สัญญาณซื้อขายครับ</p>
   </section>
 
   <section class="card">
@@ -461,7 +509,60 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     $("wma200").hidden=false;
     drawW();
   }
-  var rsz; window.addEventListener("resize",function(){clearTimeout(rsz);rsz=setTimeout(drawW,150);});
+  var rsz; window.addEventListener("resize",function(){clearTimeout(rsz);rsz=setTimeout(function(){drawW();drawP();},150);});
+  // power law: least squares of log10(price) on log10(days since 3 Jan 2009), bands at the largest gaps seen
+  var GEN=Date.UTC(2009,0,3), END=Date.UTC(2040,0,1), PL=null;
+  function fitPL(s){
+    var xs=[],ys=[];
+    s.forEach(function(p){var dd=(p[0]-GEN)/864e5; if(dd>0&&p[1]>0){xs.push(Math.log10(dd));ys.push(Math.log10(p[1]));}});
+    var n=xs.length, mx=0,my=0,i; for(i=0;i<n;i++){mx+=xs[i];my+=ys[i];} mx/=n; my/=n;
+    var sxy=0,sxx=0,syy=0; for(i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);syy+=(ys[i]-my)*(ys[i]-my);}
+    var b=sxy/sxx, a=my-b*mx, lo=0, hi=0, ss=0;
+    for(i=0;i<n;i++){var r=ys[i]-(a+b*xs[i]); if(r<lo)lo=r; if(r>hi)hi=r; ss+=r*r;}
+    return {a:a,b:b,lo:lo,hi:hi,r2:1-ss/syy,s:s};
+  }
+  var plAt=function(t,off){return Math.pow(10,PL.a+PL.b*Math.log10((t-GEN)/864e5)+(off||0));};
+  function drawP(){
+    var box=$("pChart"); if(!PL||!box) return;
+    var W=box.clientWidth||600, H=W<520?240:320, L=W<520?50:60, R=10, T=10, B=26;
+    var s=PL.s, t0=s[0][0], tNow=s[s.length-1][0];
+    var lx0=Math.log10((t0-GEN)/864e5), lx1=Math.log10((END-GEN)/864e5);
+    var vlo=Math.min(s[0][1],plAt(t0,PL.lo))*0.8, vhi=plAt(END,PL.hi)*1.2, ly0=Math.log10(vlo), ly1=Math.log10(vhi);
+    var X=function(t){return L+(Math.log10((t-GEN)/864e5)-lx0)/(lx1-lx0)*(W-L-R);}, Yp=function(v){return T+(ly1-Math.log10(v))/(ly1-ly0)*(H-T-B);};
+    var g="", xN=X(tNow).toFixed(1);
+    g+='<rect x="'+xN+'" y="'+T+'" width="'+(W-R-xN).toFixed(1)+'" height="'+(H-T-B)+'" class="fut"/>';
+    for(var e=Math.floor(ly0);e<=Math.ceil(ly1);e++){
+      var v=Math.pow(10,e); if(v<vlo||v>vhi) continue;
+      var y=Yp(v).toFixed(1), lab=v>=1e6?(v/1e6)+"M":v>=1000?(v/1000)+"k":String(v);
+      g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(L-6)+'" y="'+y+'" class="ty">$'+lab+'</text>';
+    }
+    var show=W<520?[2018,2020,2024,2030,2040]:[2017,2018,2019,2020,2022,2024,2026,2028,2030,2035,2040];
+    for(var yr=new Date(t0).getUTCFullYear()+1;yr<=2040;yr++){
+      var x=X(Date.UTC(yr,0,1)).toFixed(1);
+      g+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'" class="gl'+(show.indexOf(yr)<0?' faint':'')+'"/>';
+      if(show.indexOf(yr)>=0) g+='<text x="'+x+'" y="'+(H-8)+'" class="tx"'+(yr===2040?' style="text-anchor:end"':'')+'>'+yr+'</text>';
+    }
+    g+='<text x="'+(+xN+6)+'" y="'+(T+14)+'" class="tf">ต่อสูตรออกไป</text>';
+    var line=function(off,from,to,cls){var d="",steps=60;for(var k=0;k<=steps;k++){var lt=Math.log10((from-GEN)/864e5)+(Math.log10((to-GEN)/864e5)-Math.log10((from-GEN)/864e5))*k/steps, t=GEN+Math.pow(10,lt)*864e5;d+=(k?"L":"M")+X(t).toFixed(1)+" "+Yp(plAt(t,off)).toFixed(1);}return '<path d="'+d+'" class="'+cls+'"/>';};
+    [[PL.hi,"pu"],[0,"pm"],[PL.lo,"pl"]].forEach(function(o){g+=line(o[0],t0,tNow,o[1])+line(o[0],tNow,END,o[1]+" dash");});
+    var step=Math.max(1,Math.floor(s.length/700)), d="";
+    for(var i=0;i<s.length;i+=step) d+=(i?"L":"M")+X(s[i][0]).toFixed(1)+" "+Yp(s[i][1]).toFixed(1);
+    d+="L"+X(tNow).toFixed(1)+" "+Yp(s[s.length-1][1]).toFixed(1);
+    box.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+g+'<path d="'+d+'" class="pp"/></svg>';
+  }
+  function renderP(btc){
+    PL=fitPL(btc.series);
+    var s=btc.series, last=s[s.length-1], lo=plAt(last[0],PL.lo), hi=plAt(last[0],PL.hi), mid=plAt(last[0],0);
+    var pos=(Math.log10(last[1])-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo));
+    $("pPos").textContent=Math.round(pos*100)+"%";
+    $("pLo").textContent=usd(lo); $("pLoEx").textContent="ราคาตอนนี้ "+usd(last[1])+" · เส้นกลาง "+usd(mid);
+    $("pHi").textContent=usd(hi); $("pHiEx").textContent="ช่วงข้อมูล "+thDate(s[0][0])+" – "+thDate(last[0]);
+    $("pFx").innerHTML="ราคา = "+Math.pow(10,PL.a).toExponential(2).replace("e","×10<sup>")+"</sup> × (จำนวนวันนับจาก 3 ม.ค. 2009)<sup>"+PL.b.toFixed(2)+"</sup>";
+    $("pSub").textContent="ราคา USD รายวัน ถึงวันที่ "+thDate(last[0])+" · n = "+PL.b.toFixed(2)+" · R² = "+PL.r2.toFixed(2)+" · ต่อเส้นถึงปี 2040";
+    $("powerlaw").hidden=false;
+    drawP();
+  }
+
 
   document.querySelectorAll(".seg button").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -478,7 +579,7 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     $("status").textContent="ข้อมูลถึงวันที่ "+thDate(last)+(j.stale?" (ยังดึงข้อมูลใหม่ไม่ได้ แสดงชุดล่าสุดที่มี)":"");
     $("tiles").hidden=false; $("tblCard").hidden=false;
     render();
-    var wb=j.assets.filter(function(a){return a.id==="btc";})[0]; if(wb) renderW(wb);
+    var wb=j.assets.filter(function(a){return a.id==="btc";})[0]; if(wb){ renderW(wb); renderP(wb); }
   }).catch(function(){ $("status").textContent="ตอนนี้ดึงข้อมูลไม่ได้ ลองใหม่อีกครั้งภายหลังครับ"; });
 })();
 </script>

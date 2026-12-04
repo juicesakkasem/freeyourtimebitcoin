@@ -623,8 +623,8 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
       </a>
       <a class="item" href="/bitcoin-risk-data#wma200">
         <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v32h36" opacity=".45"/><path d="M10 30c5-14 9-16 13-6s8 6 10-8 6-8 7-6" opacity=".7"/><path d="M10 34c8-4 16-8 30-14" stroke="#f7931a"/></svg><span class="kind tool">อัปเดตทุกวัน</span></span>
-        <span class="t">Bitcoin เทียบเส้นเฉลี่ย 200 สัปดาห์</span>
-        <span class="d">ราคาเฉลี่ยย้อนหลังราว 4 ปี ดูว่าราคาวันนี้ห่างจากค่าเฉลี่ยระยะยาวแค่ไหน</span>
+        <span class="t">Bitcoin เส้นเฉลี่ย 200 สัปดาห์ และ Power Law</span>
+        <span class="d">ดูว่าราคาวันนี้ห่างจากค่าเฉลี่ยราว 4 ปีแค่ไหน และอยู่ส่วนไหนของช่วงที่ราคาเคยเป็นมา</span>
         <span class="wma-now" id="wmaNow" hidden></span>
         <span class="go">ดูกราฟ →</span>
       </a>
@@ -827,7 +827,13 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     if(wk.length<200) return;
     var last=wk.slice(-200), avg=last.reduce(function(s,x){return s+x.v;},0)/200, px=wk[wk.length-1].v, gap=px/avg-1;
     var usd=function(v){return '$'+Math.round(v).toLocaleString('en-US');};
-    el.innerHTML='<span>เส้น 200 สัปดาห์ <b>'+usd(avg)+'</b></span><span>ราคาตอนนี้ <b class="'+(gap>=0?'up':'dn')+'">'+(gap>=0?'+':'')+(gap*100).toFixed(0)+'%</b> '+(gap>=0?'เหนือเส้น':'ใต้เส้น')+'</span>';
+    var G=Date.UTC(2009,0,3), xs=[], ys=[], n, mx=0, my=0, sxy=0, sxx=0, lo=0, hi=0, i;
+    a.d.forEach(function(o,k){var dd=(t0+o*864e5-G)/864e5; xs.push(Math.log10(dd)); ys.push(Math.log10(a.v[k]));});
+    n=xs.length; for(i=0;i<n;i++){mx+=xs[i];my+=ys[i];} mx/=n; my/=n;
+    for(i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);}
+    var b=sxy/sxx, c=my-b*mx; for(i=0;i<n;i++){var r=ys[i]-(c+b*xs[i]); if(r<lo)lo=r; if(r>hi)hi=r;}
+    var pos=(ys[n-1]-(c+b*xs[n-1])-lo)/(hi-lo);
+    el.innerHTML='<span>เส้น 200 สัปดาห์ <b>'+usd(avg)+'</b></span><span>ราคาตอนนี้ <b class="'+(gap>=0?'up':'dn')+'">'+(gap>=0?'+':'')+(gap*100).toFixed(0)+'%</b> '+(gap>=0?'เหนือเส้น':'ใต้เส้น')+'</span><span>Power Law อยู่ที่ <b>'+Math.round(pos*100)+'%</b> ของช่วง</span>';
     el.hidden=false;
   }).catch(function(){});
 })();
