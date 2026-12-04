@@ -273,6 +273,9 @@
     .sec-card .actions .btn{padding:12px 14px;font-size:15px}
   }
   .items .item-wide{grid-column:1/-1}
+  .wma-now{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--text-dim);font-variant-numeric:tabular-nums}
+  .wma-now b{color:var(--text-bright);font-weight:700}
+  .wma-now b.up{color:#3fb950}.wma-now b.dn{color:#f85149}
   .hero-live{margin:0 0 18px}
 </style>
 <!-- seo:start -->
@@ -612,11 +615,18 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     <h2 class="sec-title">Data ที่ควรดู ก่อนวางแผนด้วย Bitcoin</h2>
     <p class="sec-lede">ตัวเลขจากราคาจริง อัปเดตทุกวัน ไว้ดูประกอบการตัดสินใจ ไม่ใช่การคาดการณ์</p>
     <div class="items">
-      <a class="item item-wide" href="/bitcoin-risk-data">
+      <a class="item" href="/bitcoin-risk-data">
         <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v32h36" opacity=".45"/><path d="M12 34V24M20 34V18M28 34V26M36 34V12" stroke="#f7931a"/><path d="M10 14l8 6 8-8 10 4" opacity=".7"/></svg><span class="kind tool">อัปเดตทุกวัน</span></span>
         <span class="t">Bitcoin เทียบความเสี่ยงกับสินทรัพย์อื่น</span>
         <span class="d">Sharpe, Sortino, Calmar และการลงจากจุดสูงสุด เทียบกับหุ้นสหรัฐ ทองคำ หุ้นไทย และพันธบัตร ย้อนหลัง 1, 4 และ 10 ปี</span>
         <span class="go">ดู Data →</span>
+      </a>
+      <a class="item" href="/bitcoin-risk-data#wma200">
+        <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v32h36" opacity=".45"/><path d="M10 30c5-14 9-16 13-6s8 6 10-8 6-8 7-6" opacity=".7"/><path d="M10 34c8-4 16-8 30-14" stroke="#f7931a"/></svg><span class="kind tool">อัปเดตทุกวัน</span></span>
+        <span class="t">Bitcoin เส้นเฉลี่ย 200 สัปดาห์ และ Power Law</span>
+        <span class="d">ดูว่าราคาวันนี้ห่างจากค่าเฉลี่ยราว 4 ปีแค่ไหน และอยู่ส่วนไหนของช่วงที่ราคาเคยเป็นมา</span>
+        <span class="wma-now" id="wmaNow" hidden></span>
+        <span class="go">ดูกราฟ →</span>
       </a>
     </div>
   </section>
@@ -801,6 +811,31 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     if(document.hidden){ if(ws) ws.close(); }
     else { rest(); if(!ws||ws.readyState>1){ tries=0; live(); } }
   });
+})();
+</script>
+<script id="wma-now-js">
+(function(){
+  var el=document.getElementById('wmaNow');
+  if(!el||!window.fetch) return;
+  fetch('/data/market.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+    var a=(j.assets||[]).filter(function(x){return x.id==='btc';})[0]; if(!a) return;
+    var t0=Date.parse(a.start), wk=[];
+    a.d.forEach(function(o,i){
+      var t=t0+o*864e5, d=new Date(t), w=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-((d.getUTCDay()+6)%7));
+      if(wk.length&&wk[wk.length-1].w===w) wk[wk.length-1].v=a.v[i]; else wk.push({w:w,v:a.v[i]});
+    });
+    if(wk.length<200) return;
+    var last=wk.slice(-200), avg=last.reduce(function(s,x){return s+x.v;},0)/200, px=wk[wk.length-1].v, gap=px/avg-1;
+    var usd=function(v){return '$'+Math.round(v).toLocaleString('en-US');};
+    var G=Date.UTC(2009,0,3), xs=[], ys=[], n, mx=0, my=0, sxy=0, sxx=0, lo=0, hi=0, i;
+    a.d.forEach(function(o,k){var dd=(t0+o*864e5-G)/864e5; xs.push(Math.log10(dd)); ys.push(Math.log10(a.v[k]));});
+    n=xs.length; for(i=0;i<n;i++){mx+=xs[i];my+=ys[i];} mx/=n; my/=n;
+    for(i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);}
+    var b=sxy/sxx, c=my-b*mx; for(i=0;i<n;i++){var r=ys[i]-(c+b*xs[i]); if(r<lo)lo=r; if(r>hi)hi=r;}
+    var pos=(ys[n-1]-(c+b*xs[n-1])-lo)/(hi-lo);
+    el.innerHTML='<span>เส้น 200 สัปดาห์ <b>'+usd(avg)+'</b></span><span>ราคาตอนนี้ <b class="'+(gap>=0?'up':'dn')+'">'+(gap>=0?'+':'')+(gap*100).toFixed(0)+'%</b> '+(gap>=0?'เหนือเส้น':'ใต้เส้น')+'</span><span>Power Law อยู่ที่ <b>'+Math.round(pos*100)+'%</b> ของช่วง</span>';
+    el.hidden=false;
+  }).catch(function(){});
 })();
 </script>
 </body>
