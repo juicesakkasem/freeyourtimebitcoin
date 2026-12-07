@@ -247,6 +247,58 @@ header.open .links .dd-menu::before{display:none}
 @media (min-width:901px) and (max-width:1180px){header.nav .links,header.fyt-nav .links{gap:18px;margin-left:20px}}
 header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,16px) + 16px);font-size:16px;white-space:normal}
 </style>
+<style id="fyt-faq-css">
+.fyt-faq{max-width:1080px;margin:40px auto 0;padding:0 24px;font-family:'Noto Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;color:#d9d3cb}
+.fyt-faq h2{font-size:22px;font-weight:700;color:#f4f0ea;margin:0 0 12px}
+.fyt-faq details{border-top:1px solid #24211e;padding:14px 0}
+.fyt-faq details:last-child{border-bottom:1px solid #24211e}
+.fyt-faq summary{cursor:pointer;font-weight:600;font-size:16.5px;color:#f4f0ea;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.fyt-faq summary::-webkit-details-marker{display:none}
+.fyt-faq summary::after{content:"+";color:#f7931a;font-weight:700}
+.fyt-faq details[open] summary::after{content:"−"}
+.fyt-faq p{margin:10px 0 0;font-size:15px;line-height:1.8}
+.fyt-faq a{color:#f7931a}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "เกษียณต้องมีเงินเท่าไหร่",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ไม่มีตัวเลขเดียวที่ใช้ได้กับทุกคนครับ ขึ้นกับ 3 อย่าง คืออยากใช้เดือนละเท่าไหร่ อยากเกษียณอายุเท่าไหร่ และต้องมีเงินใช้ถึงอายุเท่าไหร่ เครื่องมือนี้เอารายจ่ายที่ใส่เป็นค่าเงินวันนี้ มาปรับตามเงินเฟ้อ แล้วคำนวณเงินก้อนที่ต้องมีในวันเกษียณ"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ทำไมต้องคิดเงินเฟ้อ",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "เพราะของจะแพงขึ้นทุกปี ถ้าวันนี้ใช้เดือนละ 30,000 บาท และเงินเฟ้อ 3% ต่อปี อีก 20 ปีจะต้องใช้ราว 54,000 บาทต่อเดือน เพื่อซื้อของเท่าเดิม"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ต้องออมเดือนละเท่าไหร่ ถึงจะพอ",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ใส่เงินที่มีอยู่แล้ว เงินที่เหลือแต่ละเดือน และผลตอบแทนที่คาดไว้ เครื่องมือจะบอกว่าต้องออมเดือนละเท่าไหร่ และถ้ายังไม่พอ มีทางเลือกอะไรบ้าง"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ข้อมูลที่กรอกไปเก็บที่ไหน",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "เก็บไว้ในเครื่องของคุณเท่านั้น ไม่ได้ส่งขึ้นเซิร์ฟเวอร์"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -428,6 +480,14 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
   </div>
 </div>
 </main>
+
+<section class="fyt-faq" id="faq">
+  <h2>คำถามที่พบบ่อย</h2>
+  <details><summary>เกษียณต้องมีเงินเท่าไหร่</summary><p>ไม่มีตัวเลขเดียวที่ใช้ได้กับทุกคนครับ ขึ้นกับ 3 อย่าง คืออยากใช้เดือนละเท่าไหร่ อยากเกษียณอายุเท่าไหร่ และต้องมีเงินใช้ถึงอายุเท่าไหร่<br>เครื่องมือนี้เอารายจ่ายที่ใส่เป็นค่าเงินวันนี้ มาปรับตามเงินเฟ้อ แล้วคำนวณเงินก้อนที่ต้องมีในวันเกษียณ</p></details>
+  <details><summary>ทำไมต้องคิดเงินเฟ้อ</summary><p>เพราะของจะแพงขึ้นทุกปี ถ้าวันนี้ใช้เดือนละ 30,000 บาท และเงินเฟ้อ 3% ต่อปี อีก 20 ปีจะต้องใช้ราว 54,000 บาทต่อเดือน เพื่อซื้อของเท่าเดิม</p></details>
+  <details><summary>ต้องออมเดือนละเท่าไหร่ ถึงจะพอ</summary><p>ใส่เงินที่มีอยู่แล้ว เงินที่เหลือแต่ละเดือน และผลตอบแทนที่คาดไว้ เครื่องมือจะบอกว่าต้องออมเดือนละเท่าไหร่ และถ้ายังไม่พอ มีทางเลือกอะไรบ้าง</p></details>
+  <details><summary>ข้อมูลที่กรอกไปเก็บที่ไหน</summary><p>เก็บไว้ในเครื่องของคุณเท่านั้น ไม่ได้ส่งขึ้นเซิร์ฟเวอร์</p></details>
+</section>
 
 <footer>
   <div class="foot">

@@ -194,6 +194,104 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
 @keyframes lbFlash{0%{color:#f7931a}100%{color:inherit}}
 @media (max-width:480px){.live-btc{border-radius:14px;padding:8px 12px}}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://freeyourtimebitcoin.cashualme.com/bitcoin-risk-data#page",
+   "url": "https://freeyourtimebitcoin.cashualme.com/bitcoin-risk-data",
+   "name": "Bitcoin เทียบความเสี่ยงกับสินทรัพย์อื่น",
+   "description": "Bitcoin เทียบกับหุ้นสหรัฐ ทองคำ หุ้นไทย และพันธบัตร ด้วย Sharpe, Sortino, Calmar และการลงจากจุดสูงสุด คำนวณใหม่ทุกวันจากราคาปิดจริง",
+   "inLanguage": "th",
+   "isPartOf": {
+    "@id": "https://freeyourtimebitcoin.cashualme.com/#website"
+   },
+   "author": {
+    "@id": "https://cashualme.com/about-me/#juice"
+   },
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "CAGR (ผลตอบแทนต่อปี) คืออะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ถ้าเงินโตเท่าๆ กันทุกปี จะโตปีละกี่ % ของจริงไม่มีปีไหนเท่ากันหรอกครับ แต่ตัวนี้ทำให้เทียบกันง่าย CAGR = (ราคาวันสุดท้าย ÷ ราคาวันแรก)^1 ÷ จำนวนปี − 1 สมมติ 100 บาท ผ่านไป 4 ปีเป็น 200 บาท → 2^1/4 − 1 = โตปีละราว 18.9%"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Volatility (ความผันผวน) คืออะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ลองนึกถึงถนน 2 เส้นที่ไปถึงที่เดียวกัน เส้นนึงเรียบ อีกเส้นเต็มไปด้วยลูกระนาด ความผันผวนคือความสูงของลูกระนาดครับ ตัวนี้ไม่ได้บอกว่าขาดทุนหรือกำไร บอกแค่ว่าระหว่างทาง ตัวเลขในพอร์ตจะขึ้นลงแรงแค่ไหน ความผันผวนต่อปี = SD ของผลตอบแทนรายวัน × √(จำนวนวันซื้อขายต่อปี) Bitcoin ซื้อขายทุกวัน ใช้ราว 365 วัน ส่วนหุ้นใช้ราว 252 วัน สมมติราคาแกว่งวันละราว 2.6% → 2.6% × √365 ≈ 50% ต่อปี"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Max Drawdown (ลงจากจุดสูงสุด) คืออะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "จากจุดสูงสุด เคยลงไปลึกสุดกี่ % ผมว่าตัวนี้สำคัญที่สุด สำหรับคนที่ต้องขายมาใช้หลังเกษียณ เพราะถ้าต้องขายตอนราคาลงลึก ก็ต้องขายเยอะขึ้นเพื่อได้เงินเท่าเดิม แล้วเงินจะหมดเร็วกว่าที่วางแผนไว้ ทางที่คุมได้คือ มีเงินสดสำรองไว้ใช้ช่วงนั้น ลองคำนวณเงินสำรอง ลงจากจุดสูงสุด = (ราคาจุดต่ำ ÷ จุดสูงสุดก่อนหน้า) − 1 แล้วเลือกครั้งที่ติดลบมากที่สุด สมมติขึ้นไป 100 แล้วลงมาเหลือ 30 → 30 ÷ 100 − 1 = −70% ซึ่งต้องขึ้นอีก 233% ถึงจะกลับมาที่เดิม"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Sharpe Ratio คืออะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ผลตอบแทนที่ได้ \"เกิน\" ดอกเบี้ยแบบไม่เสี่ยง คุ้มกับความแกว่งที่ต้องทนมั้ย ยิ่งสูง ยิ่งคุ้ม แต่มีจุดที่ต้องรู้ครับ Sharpe นับตอนราคาพุ่งขึ้นแรงเป็นความเสี่ยงด้วย สินทรัพย์ที่ขึ้นแรงอย่าง Bitcoin เลยโดนหักคะแนนส่วนนี้ Sharpe = (ผลตอบแทนเฉลี่ยต่อปี − ดอกเบี้ยไม่เสี่ยง) ÷ ความผันผวนต่อปี สมมติผลตอบแทนเฉลี่ย 40% ดอกเบี้ย 4% ความผันผวน 50% → (40 − 4) ÷ 50 = 0.72"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Sortino Ratio คืออะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "คิดเหมือน Sharpe แต่นับเฉพาะวันที่ราคาลง พูดง่ายๆ คือ ไม่ลงโทษตอนขึ้น ลงโทษแค่ตอนที่เจ็บจริง Sortino = (ผลตอบแทนเฉลี่ยต่อปี − ดอกเบี้ยไม่เสี่ยง) ÷ ความผันผวนขาลงต่อปี ความผันผวนขาลง คิดจากวันที่ผลตอบแทนต่ำกว่าดอกเบี้ยรายวันเท่านั้น วันอื่นนับเป็น 0 สมมติตัวเลขเดิม แต่ความผันผวนขาลง 30% → (40 − 4) ÷ 30 = 1.2"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Calmar Ratio คืออะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ได้ผลตอบแทนคุ้มกับครั้งที่เจ็บที่สุดมั้ย Calmar = ผลตอบแทนต่อปี (CAGR) ÷ ลงจากจุดสูงสุด (ไม่คิดเครื่องหมายลบ) สมมติโตปีละ 30% แต่เคยลงจากจุดสูงสุด 60% → 30 ÷ 60 = 0.5"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://freeyourtimebitcoin.cashualme.com/#website",
+   "name": "FreeyourtimeBitcoin",
+   "url": "https://freeyourtimebitcoin.cashualme.com/",
+   "inLanguage": "th",
+   "description": "เครื่องมือวางแผนการเงินด้วย Bitcoin ใช้ฟรี ใส่ตัวเลขของคุณเอง แล้วดูว่าแผนพาไปถึงวันที่เวลาเป็นของคุณได้จริงไหม ไม่ทำนายราคา ไม่ขายฝัน",
+   "publisher": {
+    "@id": "https://cashualme.com/about-me/#juice"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://cashualme.com/about-me/#juice",
+   "name": "Juice Sakkasem",
+   "alternateName": "ศักดิ์เกษม สุวรรณดี",
+   "url": "https://cashualme.com/about-me/",
+   "sameAs": [
+    "https://cashualme.com/",
+    "https://www.facebook.com/Juicesakkasemcashualme",
+    "https://www.instagram.com/juice.sakkasem"
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body data-page="risk">
 <script>/* old links to sections that moved to their own pages */(function(){var m={"#wma200":"/bitcoin-200wma","#powerlaw":"/bitcoin-power-law"}[location.hash];if(m)location.replace(m);})();</script>
@@ -278,14 +376,14 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
 
     <div class="defs">
       <div class="m">
-        <h3>ผลตอบแทนต่อปี (CAGR)</h3>
+        <h3>CAGR (ผลตอบแทนต่อปี) คืออะไร</h3>
         <p>ถ้าเงินโตเท่าๆ กันทุกปี จะโตปีละกี่ %<br>ของจริงไม่มีปีไหนเท่ากันหรอกครับ แต่ตัวนี้ทำให้เทียบกันง่าย</p>
         <p class="fx">CAGR = (ราคาวันสุดท้าย ÷ ราคาวันแรก)<sup>1 ÷ จำนวนปี</sup> − 1</p>
         <p class="ex">สมมติ 100 บาท ผ่านไป 4 ปีเป็น 200 บาท<br>→ 2<sup>1/4</sup> − 1 = โตปีละราว 18.9%</p>
       </div>
 
       <div class="m">
-        <h3>ความผันผวน (Volatility)</h3>
+        <h3>Volatility (ความผันผวน) คืออะไร</h3>
         <p>ลองนึกถึงถนน 2 เส้นที่ไปถึงที่เดียวกัน<br>เส้นนึงเรียบ อีกเส้นเต็มไปด้วยลูกระนาด<br>ความผันผวนคือความสูงของลูกระนาดครับ</p>
         <p>ตัวนี้ไม่ได้บอกว่าขาดทุนหรือกำไร<br>บอกแค่ว่าระหว่างทาง ตัวเลขในพอร์ตจะขึ้นลงแรงแค่ไหน</p>
         <p class="fx">ความผันผวนต่อปี = SD ของผลตอบแทนรายวัน × √(จำนวนวันซื้อขายต่อปี)</p>
@@ -293,7 +391,7 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
       </div>
 
       <div class="m">
-        <h3>ลงจากจุดสูงสุด (Max Drawdown)</h3>
+        <h3>Max Drawdown (ลงจากจุดสูงสุด) คืออะไร</h3>
         <p>จากจุดสูงสุด เคยลงไปลึกสุดกี่ %<br>ผมว่าตัวนี้สำคัญที่สุด สำหรับคนที่ต้องขายมาใช้หลังเกษียณ</p>
         <p>เพราะถ้าต้องขายตอนราคาลงลึก ก็ต้องขายเยอะขึ้นเพื่อได้เงินเท่าเดิม แล้วเงินจะหมดเร็วกว่าที่วางแผนไว้<br>ทางที่คุมได้คือ มีเงินสดสำรองไว้ใช้ช่วงนั้น <a href="btc-cash-bucket.html">ลองคำนวณเงินสำรอง</a></p>
         <p class="fx">ลงจากจุดสูงสุด = (ราคาจุดต่ำ ÷ จุดสูงสุดก่อนหน้า) − 1 แล้วเลือกครั้งที่ติดลบมากที่สุด</p>
@@ -301,7 +399,7 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
       </div>
 
       <div class="m">
-        <h3>Sharpe Ratio</h3>
+        <h3>Sharpe Ratio คืออะไร</h3>
         <p>ผลตอบแทนที่ได้ "เกิน" ดอกเบี้ยแบบไม่เสี่ยง คุ้มกับความแกว่งที่ต้องทนมั้ย<br>ยิ่งสูง ยิ่งคุ้ม</p>
         <p>แต่มีจุดที่ต้องรู้ครับ Sharpe นับตอนราคาพุ่งขึ้นแรงเป็นความเสี่ยงด้วย<br>สินทรัพย์ที่ขึ้นแรงอย่าง Bitcoin เลยโดนหักคะแนนส่วนนี้</p>
         <p class="fx">Sharpe = (ผลตอบแทนเฉลี่ยต่อปี − ดอกเบี้ยไม่เสี่ยง) ÷ ความผันผวนต่อปี</p>
@@ -309,14 +407,14 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
       </div>
 
       <div class="m">
-        <h3>Sortino Ratio</h3>
+        <h3>Sortino Ratio คืออะไร</h3>
         <p>คิดเหมือน Sharpe แต่นับเฉพาะวันที่ราคาลง<br>พูดง่ายๆ คือ ไม่ลงโทษตอนขึ้น ลงโทษแค่ตอนที่เจ็บจริง</p>
         <p class="fx">Sortino = (ผลตอบแทนเฉลี่ยต่อปี − ดอกเบี้ยไม่เสี่ยง) ÷ ความผันผวนขาลงต่อปี</p>
         <p class="ex">ความผันผวนขาลง คิดจากวันที่ผลตอบแทนต่ำกว่าดอกเบี้ยรายวันเท่านั้น วันอื่นนับเป็น 0<br>สมมติตัวเลขเดิม แต่ความผันผวนขาลง 30% → (40 − 4) ÷ 30 = 1.2</p>
       </div>
 
       <div class="m">
-        <h3>Calmar Ratio</h3>
+        <h3>Calmar Ratio คืออะไร</h3>
         <p>ได้ผลตอบแทนคุ้มกับครั้งที่เจ็บที่สุดมั้ย</p>
         <p class="fx">Calmar = ผลตอบแทนต่อปี (CAGR) ÷ ลงจากจุดสูงสุด (ไม่คิดเครื่องหมายลบ)</p>
         <p class="ex">สมมติโตปีละ 30% แต่เคยลงจากจุดสูงสุด 60%<br>→ 30 ÷ 60 = 0.5</p>
