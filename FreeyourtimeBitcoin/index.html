@@ -615,17 +615,24 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     <h2 class="sec-title">Data ที่ควรดู ก่อนวางแผนด้วย Bitcoin</h2>
     <p class="sec-lede">ตัวเลขจากราคาจริง อัปเดตทุกวัน ไว้ดูประกอบการตัดสินใจ ไม่ใช่การคาดการณ์</p>
     <div class="items">
-      <a class="item" href="/bitcoin-risk-data">
+      <a class="item item-wide" href="/bitcoin-risk-data">
         <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v32h36" opacity=".45"/><path d="M12 34V24M20 34V18M28 34V26M36 34V12" stroke="#f7931a"/><path d="M10 14l8 6 8-8 10 4" opacity=".7"/></svg><span class="kind tool">อัปเดตทุกวัน</span></span>
         <span class="t">Bitcoin เทียบความเสี่ยงกับสินทรัพย์อื่น</span>
         <span class="d">Sharpe, Sortino, Calmar และการลงจากจุดสูงสุด เทียบกับหุ้นสหรัฐ ทองคำ หุ้นไทย และพันธบัตร ย้อนหลัง 1, 4 และ 10 ปี</span>
         <span class="go">ดู Data →</span>
       </a>
-      <a class="item" href="/bitcoin-risk-data#wma200">
+      <a class="item" href="/bitcoin-200wma">
         <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v32h36" opacity=".45"/><path d="M10 30c5-14 9-16 13-6s8 6 10-8 6-8 7-6" opacity=".7"/><path d="M10 34c8-4 16-8 30-14" stroke="#f7931a"/></svg><span class="kind tool">อัปเดตทุกวัน</span></span>
-        <span class="t">Bitcoin เส้นเฉลี่ย 200 สัปดาห์ และ Power Law</span>
-        <span class="d">ดูว่าราคาวันนี้ห่างจากค่าเฉลี่ยราว 4 ปีแค่ไหน และอยู่ส่วนไหนของช่วงที่ราคาเคยเป็นมา</span>
+        <span class="t">Bitcoin เทียบเส้นเฉลี่ย 200 สัปดาห์</span>
+        <span class="d">ราคาวันนี้ห่างจากราคาเฉลี่ยราว 4 ปีแค่ไหน และเคยต่ำกว่าเส้นกี่สัปดาห์</span>
         <span class="wma-now" id="wmaNow" hidden></span>
+        <span class="go">ดูกราฟ →</span>
+      </a>
+      <a class="item" href="/bitcoin-power-law">
+        <span class="item-head"><svg class="ic" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v32h36" opacity=".45"/><path d="M10 26L40 8" opacity=".55"/><path d="M10 32L40 16" stroke="#f7931a"/><path d="M10 38L40 24" opacity=".55"/></svg><span class="kind tool">อัปเดตทุกวัน</span></span>
+        <span class="t">Bitcoin Power Law</span>
+        <span class="d">ราคาวันนี้อยู่ส่วนไหนของช่วงที่ราคาเคยเป็นมา ข้อมูลตั้งแต่ปี 2011 ต่อเส้นถึงปี 2040</span>
+        <span class="wma-now" id="plNow" hidden></span>
         <span class="go">ดูกราฟ →</span>
       </a>
     </div>
@@ -827,14 +834,14 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     if(wk.length<200) return;
     var last=wk.slice(-200), avg=last.reduce(function(s,x){return s+x.v;},0)/200, px=wk[wk.length-1].v, gap=px/avg-1;
     var usd=function(v){return '$'+Math.round(v).toLocaleString('en-US');};
-    var G=Date.UTC(2009,0,3), xs=[], ys=[], n, mx=0, my=0, sxy=0, sxx=0, lo=0, hi=0, i;
-    a.d.forEach(function(o,k){var dd=(t0+o*864e5-G)/864e5; xs.push(Math.log10(dd)); ys.push(Math.log10(a.v[k]));});
-    n=xs.length; for(i=0;i<n;i++){mx+=xs[i];my+=ys[i];} mx/=n; my/=n;
-    for(i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);}
-    var b=sxy/sxx, c=my-b*mx; for(i=0;i<n;i++){var r=ys[i]-(c+b*xs[i]); if(r<lo)lo=r; if(r>hi)hi=r;}
-    var pos=(ys[n-1]-(c+b*xs[n-1])-lo)/(hi-lo);
-    el.innerHTML='<span>เส้น 200 สัปดาห์ <b>'+usd(avg)+'</b></span><span>ราคาตอนนี้ <b class="'+(gap>=0?'up':'dn')+'">'+(gap>=0?'+':'')+(gap*100).toFixed(0)+'%</b> '+(gap>=0?'เหนือเส้น':'ใต้เส้น')+'</span><span>Power Law อยู่ที่ <b>'+Math.round(pos*100)+'%</b> ของช่วง</span>';
+    var h=(j.btcLong&&j.btcLong.d)?j.btcLong:a, k=h.d.length-1, tl=Date.parse(h.start)+h.d[k]*864e5, pl=h.v[k];
+    var dd=(tl-Date.UTC(2009,0,3))/864e5, mid=1.0117e-17*Math.pow(dd,5.82), flo=mid*0.42, cei=8.919e-14*Math.pow(dd,4.95);
+    var pos=(Math.log10(pl)-Math.log10(flo))/(Math.log10(cei)-Math.log10(flo));
+    var pTxt=pl<flo?'ราคาตอนนี้ <b class="dn">ใต้ขอบล่าง '+Math.round((1-pl/flo)*100)+'%</b>':'ราคาตอนนี้อยู่ที่ <b>'+Math.round(pos*100)+'%</b> ของช่วง';
+    el.innerHTML='<span>เส้น 200 สัปดาห์ <b>'+usd(avg)+'</b></span><span>ราคาตอนนี้ <b class="'+(gap>=0?'up':'dn')+'">'+(gap>=0?'+':'')+(gap*100).toFixed(0)+'%</b> '+(gap>=0?'เหนือเส้น':'ใต้เส้น')+'</span>';
     el.hidden=false;
+    var pe=document.getElementById('plNow');
+    if(pe){ pe.innerHTML='<span>ขอบล่างวันนี้ <b>'+usd(flo)+'</b></span><span>'+pTxt+'</span>'; pe.hidden=false; }
   }).catch(function(){});
 })();
 </script>

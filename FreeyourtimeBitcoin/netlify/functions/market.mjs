@@ -1,6 +1,7 @@
 // Daily closes for the "Data ที่ควรดู" page: Bitcoin and the assets it is compared with.
 // Prices come from Yahoo Finance's public chart endpoint (no key). The Netlify CDN keeps one copy for
 // about 12 hours, so Yahoo is asked only a few times a day however many people open the page.
+// The long Bitcoin history for the power law chart comes from Coin Metrics (see btcLong).
 // If Yahoo fails, the last good copy saved in Netlify Blobs is served instead.
 
 const ASSETS = [
@@ -34,6 +35,25 @@ async function chart(symbol) {
   return { start: days[0], days, vals };
 }
 
+// Longer Bitcoin history for the power law chart (Yahoo only goes back to late 2014).
+// Coin Metrics Community API, free and without a key. If it fails, the page uses the Yahoo series.
+const LONG_FROM = "2011-01-01";
+async function btcLong() {
+  const url = `https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD&frequency=1d&page_size=10000&start_time=${LONG_FROM}`;
+  const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; FreeyourtimeBitcoin data page)" } });
+  if (!r.ok) throw new Error(`coinmetrics HTTP ${r.status}`);
+  const rows = (await r.json())?.data;
+  if (!Array.isArray(rows)) throw new Error("coinmetrics no data");
+  const days = [], vals = [];
+  for (const x of rows) {
+    const v = +x?.PriceUSD, d = String(x?.time || "").slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !isFinite(v) || v <= 0) continue;
+    days.push(d); vals.push(+v.toPrecision(6));
+  }
+  if (days.length < 3000) throw new Error("coinmetrics too short");
+  return { start: days[0], days, vals };
+}
+
 // dates are sent as day offsets from the first date, so the file stays small
 function pack({ start, days, vals }) {
   const t0 = Date.parse(start);
@@ -45,6 +65,8 @@ async function build() {
   const all = await Promise.all([...ASSETS.map((a) => chart(a[1])), chart(RF)]);
   ASSETS.forEach(([id, symbol, name, note], i) => out.assets.push({ id, symbol, name, note, ...pack(all[i]) }));
   out.rf = { symbol: RF, ...pack(all[ASSETS.length]) };
+  const long = await btcLong().catch((e) => { console.error("btc long history failed:", e?.message); return null; });
+  if (long) out.btcLong = { source: "Coin Metrics Community (PriceUSD)", ...pack(long) };
   return out;
 }
 
@@ -66,6 +88,10 @@ export default async () => {
   const store = await blobStore();
   try {
     const data = await build();
+    if (!data.btcLong && store) {
+      const prev = await store.get("last", { type: "json" }).catch(() => null);
+      if (prev?.btcLong) data.btcLong = prev.btcLong;
+    }
     if (store) await store.setJSON("last", data).catch(() => {});
     return new Response(JSON.stringify(data), { headers });
   } catch (e) {
