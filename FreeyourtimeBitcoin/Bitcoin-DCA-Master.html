@@ -162,6 +162,58 @@ header.open .links .dd-menu::before{display:none}
 @media (min-width:901px) and (max-width:1180px){header.nav .links,header.fyt-nav .links{gap:18px;margin-left:20px}}
 header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,16px) + 16px);font-size:16px;white-space:normal}
 </style>
+<style id="fyt-faq-css">
+.fyt-faq{max-width:1080px;margin:40px auto 0;padding:0 24px;font-family:'Noto Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;color:#d9d3cb}
+.fyt-faq h2{font-size:22px;font-weight:700;color:#f4f0ea;margin:0 0 12px}
+.fyt-faq details{border-top:1px solid #24211e;padding:14px 0}
+.fyt-faq details:last-child{border-bottom:1px solid #24211e}
+.fyt-faq summary{cursor:pointer;font-weight:600;font-size:16.5px;color:#f4f0ea;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.fyt-faq summary::-webkit-details-marker{display:none}
+.fyt-faq summary::after{content:"+";color:#f7931a;font-weight:700}
+.fyt-faq details[open] summary::after{content:"−"}
+.fyt-faq p{margin:10px 0 0;font-size:15px;line-height:1.8}
+.fyt-faq a{color:#f7931a}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "DCA Bitcoin คืออะไร",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "DCA ย่อมาจาก Dollar Cost Averaging คือการแบ่งเงินซื้อ Bitcoin เป็นงวดเท่าๆ กัน เช่น ทุกวัน ทุกสัปดาห์ หรือทุกเดือน โดยไม่ต้องเลือกจังหวะซื้อ ช่วงราคาสูง เงินเท่าเดิมได้เหรียญน้อย ช่วงราคาต่ำได้เหรียญมาก ต้นทุนเลยออกมาเป็นค่าเฉลี่ยของทุกงวด"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "DCA รายวัน รายสัปดาห์ หรือรายเดือน แบบไหนดีกว่า",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ลองใส่งบของแต่ละแบบในเครื่องมือนี้ แล้วดูจากราคาย้อนหลังจริง 5 หรือ 10 ปีว่าแต่ละแบบเก็บ BTC ได้ต่างกันแค่ไหน ผลในอดีตไม่ได้บอกว่าอนาคตจะออกมาแบบเดิม ผมว่าเลือกแบบที่ทำได้ต่อเนื่องสำคัญกว่าครับ"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ราคาที่ใช้คำนวณมาจากไหน",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ราคาตลาดโลกจาก CryptoCompare API แปลงเป็นเงินบาทที่ประมาณ 32 บาทต่อดอลลาร์ ใช้เพื่อการศึกษาเท่านั้น"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ต้อง DCA เดือนละเท่าไหร่ ถึงพอสำหรับวันหยุดทำงาน",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ขึ้นกับรายจ่าย อายุ และเงินที่มีอยู่แล้วของแต่ละคน ลองเช็กตัวเลขของตัวเองฟรีที่ Retirement Quick Check หรือทำแผนละเอียดกับ Freeyourtime \"MAP\""
+   }
+  }
+ ]
+}
+</script>
 </head>
 <style>
     html { overflow-y: scroll; }
@@ -778,6 +830,14 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
         window.onload = fetchBitcoinData;
 
     </script>
+<section class="fyt-faq" id="faq">
+  <h2>คำถามที่พบบ่อย</h2>
+  <details><summary>DCA Bitcoin คืออะไร</summary><p>DCA ย่อมาจาก Dollar Cost Averaging คือการแบ่งเงินซื้อ Bitcoin เป็นงวดเท่าๆ กัน เช่น ทุกวัน ทุกสัปดาห์ หรือทุกเดือน โดยไม่ต้องเลือกจังหวะซื้อ<br>ช่วงราคาสูง เงินเท่าเดิมได้เหรียญน้อย ช่วงราคาต่ำได้เหรียญมาก ต้นทุนเลยออกมาเป็นค่าเฉลี่ยของทุกงวด</p></details>
+  <details><summary>DCA รายวัน รายสัปดาห์ หรือรายเดือน แบบไหนดีกว่า</summary><p>ลองใส่งบของแต่ละแบบในเครื่องมือนี้ แล้วดูจากราคาย้อนหลังจริง 5 หรือ 10 ปีว่าแต่ละแบบเก็บ BTC ได้ต่างกันแค่ไหน<br>ผลในอดีตไม่ได้บอกว่าอนาคตจะออกมาแบบเดิม ผมว่าเลือกแบบที่ทำได้ต่อเนื่องสำคัญกว่าครับ</p></details>
+  <details><summary>ราคาที่ใช้คำนวณมาจากไหน</summary><p>ราคาตลาดโลกจาก CryptoCompare API แปลงเป็นเงินบาทที่ประมาณ 32 บาทต่อดอลลาร์ ใช้เพื่อการศึกษาเท่านั้น</p></details>
+  <details><summary>ต้อง DCA เดือนละเท่าไหร่ ถึงพอสำหรับวันหยุดทำงาน</summary><p>ขึ้นกับรายจ่าย อายุ และเงินที่มีอยู่แล้วของแต่ละคน ลองเช็กตัวเลขของตัวเองฟรีที่ <a href="/retirement-quick-check.html">Retirement Quick Check</a> หรือทำแผนละเอียดกับ <a href="/plan/?src=tool">Freeyourtime "MAP"</a></p></details>
+</section>
+
 <footer class="fyt-foot"><div>
   <p>เครื่องมือนี้ทำขึ้นเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน ตัวเลขทุกตัวเป็นการจำลองจากสมมติฐานที่คุณปรับเองได้ ไม่ใช่การทำนายราคา</p>
   <p style="margin-top:8px"><a href="index.html">← กลับหน้าแรก</a> · © 2026 FreeyourtimeBitcoin</p>

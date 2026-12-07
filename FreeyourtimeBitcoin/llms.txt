@@ -1,0 +1,36 @@
+# FreeyourtimeBitcoin
+
+> เครื่องมือวางแผนการเงินด้วย Bitcoin ภาษาไทย ใช้ฟรี ใส่ตัวเลขของตัวเอง แล้วดูว่าแผนพาไปถึงวันที่มีเวลาเป็นของตัวเองได้จริงมั้ย ไม่ทำนายราคา และไม่แนะนำให้ซื้อหรือขาย
+
+ผู้จัดทำ: Juice Sakkasem (CASHUAL ME) https://cashualme.com/about-me/
+เนื้อหาทั้งหมดเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน Bitcoin ผันผวนสูงและมูลค่าอาจลดลงมาก
+
+## MAP (บริการแบบเสียเงิน)
+
+- [Freeyourtime MAP · แผนการเงินจากตัวเลขของคุณ คุยกับ AI 10 นาที](https://freeyourtimebitcoin.cashualme.com/plan/): คุยกับ AI ราว 10 นาที ได้แผนการเงินจากตัวเลขของคุณเอง ต้องมีเงินเท่าไหร่ถึงหยุดทำงานได้ ต้องออมเดือนละเท่าไหร่ เงินพอใช้ถึงอายุเท่าไหร่ มีหรือไม่มี Bitcoin ก็ทำได้ เริ่ม 99 บาท
+
+## เครื่องมือวางแผน (ใช้ฟรี)
+
+- [Retirement Quick Check](https://freeyourtimebitcoin.cashualme.com/retirement-quick-check.html): เครื่องคำนวณเกษียณแบบเร็ว ใส่เงินที่อยากใช้ต่อเดือนหลังเกษียณเป็นค่าเงินวันนี้ ระบบปรับเงินเฟ้อให้ แล้วบอกว่าต้องมีเงินก้อนเท่าไหร่ และต้องออมเดือนละเท่าไหร่ ใช้ฟรี
+- [1 BTC](https://freeyourtimebitcoin.cashualme.com/1-btc-dashboard.html): เครื่องคำนวณการสะสม Bitcoin ใส่เงินที่เก็บต่อเดือนและระยะเวลา แล้วดูว่าสะสมได้กี่ BTC และต้องเก็บเดือนละเท่าไหร่ถึงครบ 1 BTC ปรับสมมติฐานได้ทุกตัว ใช้ฟรี
+- [Bitcoin DCA Master](https://freeyourtimebitcoin.cashualme.com/bitcoin-dca-master): เครื่องมือเทียบผลการ DCA Bitcoin แบบรายวัน รายสัปดาห์ และรายเดือน จากราคาย้อนหลังจริง 5–10 ปี ดูจำนวน BTC ที่เก็บได้ ต้นทุนที่ใช้ และมูลค่าของแต่ละวิธี ใช้ฟรี
+- [DCA Bitcoin Tracker](https://freeyourtimebitcoin.cashualme.com/dca-tracker.html): เครื่องมือบันทึกและติดตามการ DCA Bitcoin ดูราคาเฉลี่ย กำไร/ขาดทุน แบบเรียลไทม์ ข้อมูลเก็บในเครื่องคุณเอง
+- [เงินเฟ้อกินเงินเก็บไปเท่าไหร่](https://freeyourtimebitcoin.cashualme.com/purchasing-power): เครื่องคำนวณอำนาจซื้อของเงินเก็บ ใส่เงินที่มี เงินที่เก็บเพิ่มต่อเดือน และอัตราเงินเฟ้อ แล้วดูว่ามูลค่าที่แท้จริงของเงินลดลงแค่ไหนเมื่อเวลาผ่านไป ใช้ฟรี
+- [Wealth Planner](https://freeyourtimebitcoin.cashualme.com/wealth-planner.html): เครื่องจำลองแผนออมระยะยาว ใส่เงินตั้งต้น เงินออมต่อปี และสัดส่วนที่ DCA ในหุ้นสหรัฐ ทองคำ และ Bitcoin แล้วดูเส้นทางมูลค่าทั้งแบบตัวเลขและแบบหักเงินเฟ้อ ใช้ฟรี
+- [LTV Bitcoin](https://freeyourtimebitcoin.cashualme.com/ltv%20bitcoin): ค้ำ Bitcoin กู้เงินสด — เลือกได้ว่าจะถอนคงที่เดือนละเท่าไหร่ หรือคุม LTV ไว้แล้วดูว่าถอนได้ปีละเท่าไหร่ พร้อมประเมินความเสี่ยงและทดสอบกับวิกฤตจริง
+- [โปะบ้าน หรือ ซื้อ Store of Value?](https://freeyourtimebitcoin.cashualme.com/mortgage.html): ถ้ามีเงินเหลือหลังหักรายจ่ายและเงินสำรองแล้ว ลองใส่ตัวเลขดูว่าการโปะบ้าน กับการเก็บใน store of value (Bitcoin ทองคำ หรือหุ้นสหรัฐ) ให้ผลต่างกันยังไง เพื่อการศึกษา ใช้ฟรี
+- [เก็บ Bitcoin อย่างเดียว หรือ Bitcoin + ประกันสุขภาพ](https://freeyourtimebitcoin.cashualme.com/btc-btc+insurance): เครื่องจำลองเทียบการเก็บ Bitcoin อย่างเดียว กับเก็บ Bitcoin คู่กับประกันสุขภาพ ดูว่าแต่ละช่วงวัยถ้าป่วยโดยไม่มีประกัน จ่ายค่ารักษาได้ไม่เกินเท่าไหร่ถึงเทียบเท่าการทำประกัน
+- [วางแผน Bitcoin หลังเกษียณ](https://freeyourtimebitcoin.cashualme.com/btc-retirement-withdrawal.html): เครื่องมือวางแผนถอน Bitcoin มาใช้หลังเกษียณ ใส่จำนวน BTC เงินที่ใช้ต่อเดือน และเงินเฟ้อ แล้วดูว่าถ้าเริ่มถอนคนละปี Bitcoin เหลือต่างกันแค่ไหน พร้อมตารางรายปี ใช้ฟรี
+- [สำรองเงินสดหลังเกษียณ](https://freeyourtimebitcoin.cashualme.com/btc-cash-bucket.html): จำลองการถอน Bitcoin หลังเกษียณ ถ้าสำรองเงินสดไว้ใช้แทนการขายตอนราคาต่ำกว่าเส้น EMA200 Bitcoin จะอยู่ได้นานขึ้นกี่ปี และควรสำรองกี่ปี
+- [ต้องมี BTC เท่าไหร่ถึงพอ](https://freeyourtimebitcoin.cashualme.com/btc-how-much.html): ต้องมี Bitcoin กี่เหรียญในวันที่หยุดทำงาน ถึงพอใช้ถึงอายุที่วางแผน และต้อง DCA เดือนละเท่าไหร่ หักจาก Bitcoin ที่มีอยู่แล้ว
+
+## Data อัปเดตทุกวัน
+
+- [Bitcoin เทียบความเสี่ยงกับสินทรัพย์อื่น](https://freeyourtimebitcoin.cashualme.com/bitcoin-risk-data): Bitcoin เทียบกับหุ้นสหรัฐ ทองคำ หุ้นไทย และพันธบัตร ด้วย Sharpe, Sortino, Calmar และการลงจากจุดสูงสุด คำนวณใหม่ทุกวันจากราคาปิดจริง
+- [Bitcoin เทียบเส้นเฉลี่ย 200 สัปดาห์ (200WMA)](https://freeyourtimebitcoin.cashualme.com/bitcoin-200wma): ราคา Bitcoin วันนี้ เทียบเส้นเฉลี่ย 200 สัปดาห์ (200WMA) ห่างจากเส้นกี่เปอร์เซ็นต์ และเคยต่ำกว่าเส้นกี่สัปดาห์ อัปเดตทุกวัน
+- [Bitcoin Power Law](https://freeyourtimebitcoin.cashualme.com/bitcoin-power-law): กราฟ Bitcoin Power Law ราคาวันนี้อยู่ตรงไหนเทียบเส้นกลาง ขอบล่าง และขอบบน ข้อมูลตั้งแต่ปี 2011 ต่อเส้นถึงปี 2040
+
+## คู่มือและคอร์ส
+
+- [Bitcoin กับการวางแผนการเงินส่วนบุคคล](https://freeyourtimebitcoin.cashualme.com/guide.html): คู่มือภาษาไทยสำหรับคนที่อยากใช้ Bitcoin วางแผนการเงินระยะยาว ทำไมแผนแบบเดิมถึงไม่พอ Bitcoin ช่วยตรงไหน และความเสี่ยงที่ต้องยอมรับก่อนเริ่ม
+- [คอร์ส Free your time with system (Bitcoin)](https://freeyourtimebitcoin.cashualme.com/course.html): คอร์สวางแผนการเงินด้วย Bitcoin จากพื้นฐานเป็นศูนย์ 4 Part: เข้าใจปัญหาของระบบเงิน วางแผน สร้างระบบ และการกู้กับการเก็บรักษา เพื่ออิสรภาพด้านเวลา
