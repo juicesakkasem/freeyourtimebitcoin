@@ -173,16 +173,16 @@ main.made{grid-template-columns:minmax(0,1fr)}
 <script type="module">
 import { $, fmt, qrSvg, cardPicker } from "/giftcard/gift-common.js";
 // ---------- shop settings ----------
-const PRICE = null; // baht per card, e.g. 99. null = "price given in chat"
+const PRICE = null; // baht per card, e.g. 99. null = not decided yet, orders still go to the form
 const SHIP = null;  // baht per order, 0 = free
-const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeOgdo0wXSMVFaKLhWfmkxMM7T4GgHf6o9msywja5xYQUiq6Q/viewform?usp=pp_url&entry.2070877311=ORDER_HERE&entry.2069807233=TOTAL_HERE";    // link with ORDER_HERE and TOTAL_HERE from order-form/Code.gs. Used once PRICE, SHIP and FORM are all set; until then orders go to the chat
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeOgdo0wXSMVFaKLhWfmkxMM7T4GgHf6o9msywja5xYQUiq6Q/viewform?usp=pp_url&entry.2070877311=ORDER_HERE&entry.2069807233=TOTAL_HERE";    // link with ORDER_HERE and TOTAL_HERE from order-form/Code.gs. Without it, orders go to the page chat
 const PAGE = "https://www.facebook.com/Juicesakkasemcashualme"; // needs its "send message" button switched on
 const CHAT = "https://m.me/Juicesakkasemcashualme"; // same page, straight into the chat
 
 const count = (items) => items.reduce((n, x) => n + x.n, 0);
-const useForm = Boolean(FORM && PRICE !== null && SHIP !== null);
+const useForm = Boolean(FORM), priced = PRICE !== null && SHIP !== null;
 const total = (items) => fmt(PRICE * count(items) + SHIP);
-const cost = (items) => useForm ? `${total(items)} บาท (${SHIP ? `รวมค่าส่ง ${fmt(SHIP)}` : "ส่งฟรี"})` : PRICE ? `${fmt(PRICE * count(items))} บาท` : "แจ้งราคาในแชต";
+const cost = (items) => useForm && !priced ? "รอแจ้งราคา" : useForm ? `${total(items)} บาท (${SHIP ? `รวมค่าส่ง ${fmt(SHIP)}` : "ส่งฟรี"})` : PRICE ? `${fmt(PRICE * count(items))} บาท` : "แจ้งราคาในแชต";
 const picker = cardPicker($("pick"), $("cards"), (items) => {
   $("qty").textContent = `รวม ${count(items)} ใบ`; $("price").textContent = items.length ? cost(items) : ""; $("err").textContent = "";
 });
@@ -194,14 +194,14 @@ $("next").onclick = () => {
   if (!items.length) { $("err").textContent = "เลือกอย่างน้อย 1 ลายก่อน"; return; }
   if (useForm) {
     const order = [...items.map((x) => `${x.name} ${x.n} ใบ`), `รวม ${count(items)} ใบ`].join("\n");
-    open(FORM.replace("ORDER_HERE", () => encodeURIComponent(order)).replace("TOTAL_HERE", () => encodeURIComponent(total(items))), "_blank", "noopener");
+    open(FORM.replace("ORDER_HERE", () => encodeURIComponent(order)).replace("TOTAL_HERE", () => encodeURIComponent(priced ? total(items) : "รอแจ้งราคา ยังไม่ต้องโอน")), "_blank", "noopener");
     return;
   }
   $("text").value = ["สั่งจองการ์ดของขวัญบิตคอยน์", ...items.map((x) => `- ${x.name} ${x.n} ใบ`), `รวม ${count(items)} ใบ`, PRICE ? `ค่าการ์ด ${cost(items)} (ยังไม่รวมค่าส่ง)` : "ขอทราบราคาและค่าส่งด้วย"].join("\n");
   $("sent").textContent = ""; step(true); history.pushState("order", ""); scrollTo(0, 0); $("count").focus({ preventScroll: true });
 };
 $("chat").href = CHAT; $("ask").href = PAGE;
-if (useForm) { $("formnote").hidden = false; $("how1").textContent = "เลือกลาย กรอกฟอร์ม โอนเงิน แล้วแนบสลิป"; }
+if (useForm) { $("formnote").hidden = false; $("how1").textContent = priced ? "เลือกลาย กรอกฟอร์ม โอนเงิน แล้วแนบสลิป" : "เลือกลาย แล้วกรอกฟอร์ม เราจะติดต่อกลับเรื่องราคา ยังไม่ต้องโอนเงิน"; }
 $("send").onclick = () => {
   // open first: browsers block a new tab that comes after waiting for the clipboard
   const copied = navigator.clipboard?.writeText($("text").value) ?? Promise.reject();
