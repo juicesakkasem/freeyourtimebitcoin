@@ -143,6 +143,68 @@ header.open .links .dd-menu::before{display:none}
 @media (min-width:901px) and (max-width:1180px){header.nav .links,header.fyt-nav .links{gap:18px;margin-left:20px}}
 header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,16px) + 16px);font-size:16px;white-space:normal}
 </style>
+<style id="fyt-more-css">
+.fyt-more{margin:40px 0 8px;font-family:'Noto Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;color:#d9d3cb;font-size:15.5px;line-height:1.8}
+.fyt-more h2{font-size:22px;line-height:1.45;font-weight:700;color:#f4f0ea;margin:36px 0 10px}
+.fyt-more p{margin:0 0 12px;max-width:760px}
+.fyt-more ol,.fyt-more ul{margin:0 0 14px;padding-left:22px;max-width:760px}
+.fyt-more li{margin:0 0 6px}
+.fyt-more a{color:#f7931a}
+.fyt-more b{color:#f4f0ea}
+.fyt-more .nt{font-size:13.5px;color:#a0978f}
+.fyt-more .tb{overflow-x:auto;margin:4px 0 16px;max-width:760px;border:1px solid #24211e;border-radius:12px}
+.fyt-more table{width:100%;border-collapse:collapse;font-size:15px}
+.fyt-more th,.fyt-more td{padding:10px 14px;text-align:left;border-top:1px solid #24211e;color:#d9d3cb;white-space:normal;vertical-align:top}
+.fyt-more th{border-top:0;color:#a0978f;font-weight:600;font-size:13.5px;background:rgba(255,255,255,.03)}
+.fyt-more details{border-top:1px solid #24211e;padding:14px 0;margin:0}
+.fyt-more details:last-of-type{border-bottom:1px solid #24211e}
+.fyt-more summary{cursor:pointer;font-weight:600;font-size:16.5px;color:#f4f0ea;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.fyt-more summary::-webkit-details-marker{display:none}
+.fyt-more summary::after{content:"+";color:#f7931a;font-weight:700}
+.fyt-more details[open] summary::after{content:"−"}
+.fyt-more details p{margin:10px 0 0}
+@media (max-width:480px){.fyt-more th,.fyt-more td{padding:9px 10px;font-size:14px}}
+</style>
+<script type="application/ld+json" id="fyt-faq-ld">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "ถอน Bitcoin เดือนละเท่าไหร่ถึงไม่หมดก่อน",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ลองใส่จำนวน BTC กับเงินที่ใช้ต่อเดือน แล้วค่อยๆ ลดยอดถอนลง จนแบบที่แย่สุดอยู่ครบจำนวนปีที่ต้องการ ตัวเลขนั้นใช้เป็นจุดเริ่มวางแผนได้ แต่ไม่ใช่การรับประกันครับ"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ใช้กฎถอนปีละ 4% กับ Bitcoin ได้มั้ย",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "กฎ 4% มาจาก งานของ William Bengen ปี 1994 ที่ใช้พอร์ตหุ้นกับพันธบัตรสหรัฐ ข้อมูลปี 1926–1992 ไม่ได้คิดมาสำหรับ Bitcoin ที่ราคาแกว่งแรงกว่า ผมว่าใช้เป็นตัวเทียบคร่าวๆ ได้ แต่ควรลองกับราคาที่ขึ้นลงเป็นรอบด้วย"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bitcoin เคยราคาลงแรงแค่ไหน",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "จากข้อมูลราคารายวันที่เครื่องมือนี้ใช้ รอบที่เริ่มปลายปี 2017 ลงจากจุดสูงสุดราว 83% ส่วนรอบที่เริ่มปลายปี 2021 ลงราว 77% (ราคาดอลลาร์)"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ถ้าผลออกมาว่าหมดก่อน ทำอะไรได้บ้าง",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ราคาเราคุมไม่ได้ แต่ยังมีหลายอย่างที่คุมได้ เช่น ลดยอดถอน เลื่อนวันเริ่มถอน หารายได้อื่นมาช่วยจ่าย หรือสำรองเงินสดไว้ใช้ตอนราคาต่ำ ข้อสุดท้ายดูต่อได้ที่ สำรองเงินสดหลังเกษียณ"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="fyt-nav" id="top">
@@ -353,6 +415,26 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
   </div>
   <a class="nextlink" href="btc-cash-bucket.html"><div><b>อยากให้ Bitcoin อยู่ได้นานขึ้น?</b><span>สำรองเงินสดไว้ใช้ตอนราคาต่ำ แทนการขาย Bitcoin ทุกเดือน แล้วดูว่าอยู่ได้นานขึ้นกี่ปี</span></div><i>สำรองเงินสดหลังเกษียณ →</i></a>
 
+  <section class="fyt-more" id="how">
+    <h2>ถอน Bitcoin ใช้หลังเกษียณ ทำไมบางคนหมดก่อน</h2>
+    <p>ค่าใช้จ่ายเรามีทุกเดือน แต่ราคา Bitcoin ไม่เท่ากันทุกเดือน</p>
+    <p>ช่วงที่ราคาต่ำ ต้องขายหลายเหรียญขึ้นเพื่อให้ได้เงินเท่าเดิม และเหรียญที่ขายไปแล้วไม่ได้กลับมาตอนราคาฟื้น</p>
+    <p>เรื่องนี้เรียกว่า Sequence of Returns Risk หรือความเสี่ยงจากลำดับว่าปีดีหรือปีแย่มาก่อน</p>
+    <h2>เครื่องมือนี้คิดยังไง</h2>
+    <ul><li>เอาเงินที่ใช้ต่อเดือนมาบวกเงินเฟ้อ จนถึงวันที่เริ่มถอน และบวกต่อทุกปี</li><li>ขาย Bitcoin เท่าที่ต้องใช้ ตามราคาในแต่ละช่วง</li><li>ใช้ราคา 3 แบบ คือเดินซ้ำรอบ 2021→2025, เดินซ้ำรอบ 2017→2021 และแบบ Power Law ที่โตช้าลงตามเวลา</li><li>เทียบด้วยว่า ถ้าวันเริ่มถอนตรงกับช่วงราคาสูงสุด ปกติ หรือต่ำสุดของรอบ จะต่างกันแค่ไหน</li></ul>
+    <h2>ตัวอย่าง: มี 1 BTC เริ่มถอนปี 2031</h2>
+    <p>สมมติว่าใช้เดือนละ 50,000 บาท (ค่าเงินวันนี้) เงินเฟ้อปีละ 3% และต้องพอใช้ 30 ปี</p>
+    <div class="tb"><table><thead><tr><th>ราคาเดินแบบ</th><th>ผล</th></tr></thead><tbody><tr><td>รอบ 2021→2025</td><td>หมดปีที่ 17.4 ขาดไป 12.6 ปี</td></tr><tr><td>รอบ 2017→2021</td><td>ครบ 30 ปี เหลือ 0.70 BTC</td></tr><tr><td>Power Law</td><td>ครบ 30 ปี เหลือ 0.77 BTC</td></tr></tbody></table></div>
+    <p>มี 1 BTC เท่ากัน ใช้เงินเท่ากัน แต่ 2 แบบอยู่ครบ อีกแบบหมดก่อน</p>
+    <p>ผมเลยดูแบบที่แย่สุดเป็นหลักครับ ถ้าแบบนั้นยังไหว แบบอื่นก็สบายใจขึ้น</p>
+    <p class="nt">ตัวอย่างนี้คำนวณเมื่อ 29 ธ.ค. 2026 ใช้ราคา BTC 1,650,000 บาท ถ้าลองวันนี้ตัวเลขจะต่างไปตามราคาสด</p>
+    <h2>คำถามที่พบบ่อย</h2>
+    <details><summary>ถอน Bitcoin เดือนละเท่าไหร่ถึงไม่หมดก่อน</summary><p>ลองใส่จำนวน BTC กับเงินที่ใช้ต่อเดือน แล้วค่อยๆ ลดยอดถอนลง จนแบบที่แย่สุดอยู่ครบจำนวนปีที่ต้องการ ตัวเลขนั้นใช้เป็นจุดเริ่มวางแผนได้ แต่ไม่ใช่การรับประกันครับ</p></details>
+    <details><summary>ใช้กฎถอนปีละ 4% กับ Bitcoin ได้มั้ย</summary><p>กฎ 4% มาจาก <a href="https://www.financialplanningassociation.org/learning/publications/journal/NOV23-revisiting-william-bengens-safemax-portfolio-withdrawal-rate-OPEN" target="_blank" rel="noopener">งานของ William Bengen ปี 1994</a> ที่ใช้พอร์ตหุ้นกับพันธบัตรสหรัฐ ข้อมูลปี 1926–1992 ไม่ได้คิดมาสำหรับ Bitcoin ที่ราคาแกว่งแรงกว่า ผมว่าใช้เป็นตัวเทียบคร่าวๆ ได้ แต่ควรลองกับราคาที่ขึ้นลงเป็นรอบด้วย</p></details>
+    <details><summary>Bitcoin เคยราคาลงแรงแค่ไหน</summary><p>จากข้อมูลราคารายวันที่เครื่องมือนี้ใช้ รอบที่เริ่มปลายปี 2017 ลงจากจุดสูงสุดราว 83% ส่วนรอบที่เริ่มปลายปี 2021 ลงราว 77% (ราคาดอลลาร์)</p></details>
+    <details><summary>ถ้าผลออกมาว่าหมดก่อน ทำอะไรได้บ้าง</summary><p>ราคาเราคุมไม่ได้ แต่ยังมีหลายอย่างที่คุมได้ เช่น ลดยอดถอน เลื่อนวันเริ่มถอน หารายได้อื่นมาช่วยจ่าย หรือสำรองเงินสดไว้ใช้ตอนราคาต่ำ ข้อสุดท้ายดูต่อได้ที่ <a href="/btc-cash-bucket.html">สำรองเงินสดหลังเกษียณ</a></p></details>
+    <p class="nt" style="margin-top:16px">ตัวเลขทั้งหมดเป็นการจำลองจากสมมติฐาน ไม่ใช่การทำนายราคา และไม่ใช่คำแนะนำการลงทุน</p>
+  </section>
   <footer>
     <b>หมายเหตุ:</b> เครื่องมือเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน &middot; ราคาในอนาคตเป็นแค่ model ไม่ใช่คำทำนาย &middot; ราคา BTC ผันผวนสูงมาก<br>
     <b>ข้อมูล:</b> ราคา BTC รายวันจาก Blockchain.com &middot; ค่าเงินบาทจาก ECB (ผ่าน Frankfurter) &middot; ราคาวันนี้จาก CoinGecko

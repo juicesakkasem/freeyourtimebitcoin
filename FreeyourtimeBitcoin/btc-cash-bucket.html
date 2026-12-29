@@ -94,6 +94,68 @@ header.open .links .dd-menu::before{display:none}
 @media (min-width:901px) and (max-width:1180px){header.nav .links,header.fyt-nav .links{gap:18px;margin-left:20px}}
 header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,16px) + 16px);font-size:16px;white-space:normal}
 </style>
+<style id="fyt-more-css">
+.fyt-more{margin:40px 0 8px;font-family:'Noto Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;color:#d9d3cb;font-size:15.5px;line-height:1.8}
+.fyt-more h2{font-size:22px;line-height:1.45;font-weight:700;color:#f4f0ea;margin:36px 0 10px}
+.fyt-more p{margin:0 0 12px;max-width:760px}
+.fyt-more ol,.fyt-more ul{margin:0 0 14px;padding-left:22px;max-width:760px}
+.fyt-more li{margin:0 0 6px}
+.fyt-more a{color:#f7931a}
+.fyt-more b{color:#f4f0ea}
+.fyt-more .nt{font-size:13.5px;color:#a0978f}
+.fyt-more .tb{overflow-x:auto;margin:4px 0 16px;max-width:760px;border:1px solid #24211e;border-radius:12px}
+.fyt-more table{width:100%;border-collapse:collapse;font-size:15px}
+.fyt-more th,.fyt-more td{padding:10px 14px;text-align:left;border-top:1px solid #24211e;color:#d9d3cb;white-space:normal;vertical-align:top}
+.fyt-more th{border-top:0;color:#a0978f;font-weight:600;font-size:13.5px;background:rgba(255,255,255,.03)}
+.fyt-more details{border-top:1px solid #24211e;padding:14px 0;margin:0}
+.fyt-more details:last-of-type{border-bottom:1px solid #24211e}
+.fyt-more summary{cursor:pointer;font-weight:600;font-size:16.5px;color:#f4f0ea;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.fyt-more summary::-webkit-details-marker{display:none}
+.fyt-more summary::after{content:"+";color:#f7931a;font-weight:700}
+.fyt-more details[open] summary::after{content:"−"}
+.fyt-more details p{margin:10px 0 0}
+@media (max-width:480px){.fyt-more th,.fyt-more td{padding:9px 10px;font-size:14px}}
+</style>
+<script type="application/ld+json" id="fyt-faq-ld">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "หลังเกษียณควรสำรองเงินสดกี่ปี",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ไม่มีเลขเดียวครับ สำรองน้อยไปก็ไม่พอใช้ตลอดช่วงราคาต่ำ สำรองมากไปก็ต้องขาย Bitcoin มาถือเงินสดเยอะ ในตัวอย่างข้างบน กรณีเริ่มตอนราคาปกติ สำรอง 6 เดือนถึง 4 ปี ให้ผลดีใกล้กัน"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2 ปีคิดเป็นเงินเท่าไหร่",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "เอาค่าใช้จ่ายต่อเดือนคูณ 24 เช่น ใช้เดือนละ 50,000 บาท ต้องมี 1,200,000 บาท คิดเป็นค่าเงินวันนี้"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ต่างจากเงินสำรองฉุกเฉินยังไง",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "เงินสำรองฉุกเฉินมีไว้ตอนยังทำงาน เผื่อรายได้หายไปหรือมีเรื่องด่วน ส่วนเงินสำรองในหน้านี้มีไว้หลังเกษียณ เพื่อไม่ต้องขาย Bitcoin ตอนราคาต่ำ"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "หน้านี้ใช้ฟรีมั้ย",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ใส่ตัวเลขได้ฟรี ส่วนผลลัพธ์เปิดให้ลูกค้า Freeyourtime \"MAP\" ถ้าอยากลองแบบฟรีก่อน เริ่มที่ วางแผน Bitcoin หลังเกษียณ ได้ครับ"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="fyt-nav" id="top">
@@ -346,6 +408,27 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     <p style="margin:0 0 14px;font-size:14.5px;line-height:1.7;opacity:.85"><b>Freeyourtime "MAP"</b> ผลของเครื่องมือนี้เปิดให้ลูกค้า MAP ทั้งแผน 99 และ 399 คุยกับ AI แล้วได้แผนของคุณ ตัวเลขที่พอ ต้องออมเดือนละเท่าไหร่ พร้อมตารางเงินรายปี</p>
     <a href="/plan/?src=tool" style="display:inline-block;font-weight:700;font-size:15px;line-height:1.4;padding:10px 22px;border-radius:999px;background:#f7931a;color:#1a1206;text-decoration:none">ทำแผนละเอียด "MAP" 99 บาท →</a>
   </div>
+  <section class="fyt-more" id="how">
+    <h2>สำรองเงินสดหลังเกษียณ ช่วยยังไง</h2>
+    <p>คนที่ถอน Bitcoin ใช้ทุกเดือน จะเจ็บที่สุดตอนราคาต่ำ เพราะต้องขายหลายเหรียญขึ้น</p>
+    <p>ถ้ามีเงินสดแยกไว้ ช่วงนั้นก็ใช้เงินสดแทน แล้วรอเติมใหม่ตอนราคาสูง</p>
+    <h2>เครื่องมือนี้คิดยังไง</h2>
+    <ul><li><b>ราคาต่ำกว่าเส้น EMA200:</b> ใช้เงินสดก่อน ถ้าไม่พอค่อยขาย Bitcoin</li><li><b>ราคาสูงกว่าเส้นตามที่ตั้งไว้ เช่น 2 เท่า:</b> ขาย Bitcoin เติมเงินสำรองให้เต็ม</li><li><b>ช่วงอื่น:</b> ขาย Bitcoin ใช้ทุกเดือนตามปกติ</li></ul>
+    <p>EMA200 ในหน้านี้คือราคาเฉลี่ย 200 สัปดาห์ ที่ให้น้ำหนักกับราคาช่วงหลังมากกว่า ใช้ดูว่าราคาตอนนี้ต่ำหรือสูงเทียบกับที่ผ่านมา</p>
+    <h2>ตัวอย่าง: สำรองเงินสด 2 ปี กับไม่สำรอง</h2>
+    <p>สมมติว่ามี 1 BTC วางแผนเกษียณปี 2031 ใช้เดือนละ 50,000 บาท (ค่าเงินวันนี้) เงินเฟ้อปีละ 3% ต้องพอใช้ 30 ปี และราคาเดินซ้ำรอบ 2021→2025</p>
+    <p>ตอนเริ่มยังไม่มีเงินสำรอง ค่อยเติมตอนราคาสูงกว่าเส้น 2 เท่า</p>
+    <div class="tb"><table><thead><tr><th>วันเริ่มถอนตรงกับ</th><th>ไม่สำรอง</th><th>สำรอง 2 ปี</th></tr></thead><tbody><tr><td>ราคาปกติของรอบ</td><td>หมดปีที่ 22.3</td><td>ครบ 30 ปี</td></tr><tr><td>ราคาสูงสุดของรอบ</td><td>ครบ 30 ปี</td><td>ครบ 30 ปี</td></tr><tr><td>ราคาต่ำสุดของรอบ</td><td>ครบ 30 ปี</td><td>ครบ 30 ปี</td></tr></tbody></table></div>
+    <p>ในตัวอย่างนี้ เงินสำรองช่วยชัดที่สุดในเคสที่เดิมเงินหมดก่อน</p>
+    <p>แต่ไม่ได้ช่วยได้ทุกกรณีนะครับ ถ้า Bitcoin มีน้อยเกินไปเทียบกับที่ใช้ สำรองแล้วก็ยังหมดได้</p>
+    <p class="nt">ตัวอย่างนี้คำนวณเมื่อ 29 ธ.ค. 2026 ใช้ราคา BTC 1,650,000 บาท ถ้าลองวันนี้ตัวเลขจะต่างไปตามราคาสด</p>
+    <h2>คำถามที่พบบ่อย</h2>
+    <details><summary>หลังเกษียณควรสำรองเงินสดกี่ปี</summary><p>ไม่มีเลขเดียวครับ สำรองน้อยไปก็ไม่พอใช้ตลอดช่วงราคาต่ำ สำรองมากไปก็ต้องขาย Bitcoin มาถือเงินสดเยอะ ในตัวอย่างข้างบน กรณีเริ่มตอนราคาปกติ สำรอง 6 เดือนถึง 4 ปี ให้ผลดีใกล้กัน</p></details>
+    <details><summary>2 ปีคิดเป็นเงินเท่าไหร่</summary><p>เอาค่าใช้จ่ายต่อเดือนคูณ 24 เช่น ใช้เดือนละ 50,000 บาท ต้องมี 1,200,000 บาท คิดเป็นค่าเงินวันนี้</p></details>
+    <details><summary>ต่างจากเงินสำรองฉุกเฉินยังไง</summary><p>เงินสำรองฉุกเฉินมีไว้ตอนยังทำงาน เผื่อรายได้หายไปหรือมีเรื่องด่วน ส่วนเงินสำรองในหน้านี้มีไว้หลังเกษียณ เพื่อไม่ต้องขาย Bitcoin ตอนราคาต่ำ</p></details>
+    <details><summary>หน้านี้ใช้ฟรีมั้ย</summary><p>ใส่ตัวเลขได้ฟรี ส่วนผลลัพธ์เปิดให้ลูกค้า Freeyourtime "MAP" ถ้าอยากลองแบบฟรีก่อน เริ่มที่ <a href="/btc-retirement-withdrawal.html">วางแผน Bitcoin หลังเกษียณ</a> ได้ครับ</p></details>
+    <p class="nt" style="margin-top:16px">ตัวเลขทั้งหมดเป็นการจำลองจากสมมติฐาน ไม่ใช่การทำนายราคา และไม่ใช่คำแนะนำการลงทุน</p>
+  </section>
   <footer>
     <b>หมายเหตุ:</b> เครื่องมือเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน &middot; ราคาในอนาคตเป็นแค่ model ไม่ใช่คำทำนาย &middot; ราคา BTC ผันผวนสูงมาก &middot; <a href="btc-retirement-withdrawal.html">วางแผน Bitcoin หลังเกษียณ (ไม่สำรอง)</a><br>
     <b>ข้อมูล:</b> ราคา BTC รายวันจาก Blockchain.com &middot; ค่าเงินบาทจาก ECB (ผ่าน Frankfurter) &middot; ราคาวันนี้จาก CoinGecko

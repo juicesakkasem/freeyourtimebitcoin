@@ -144,6 +144,68 @@ header.open .links .dd-menu::before{display:none}
 @media (min-width:901px) and (max-width:1180px){header.nav .links,header.fyt-nav .links{gap:18px;margin-left:20px}}
 header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,16px) + 16px);font-size:16px;white-space:normal}
 </style>
+<style id="fyt-more-css">
+.fyt-more{margin:40px 0 8px;font-family:'Noto Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;color:#d9d3cb;font-size:15.5px;line-height:1.8}
+.fyt-more h2{font-size:22px;line-height:1.45;font-weight:700;color:#f4f0ea;margin:36px 0 10px}
+.fyt-more p{margin:0 0 12px;max-width:760px}
+.fyt-more ol,.fyt-more ul{margin:0 0 14px;padding-left:22px;max-width:760px}
+.fyt-more li{margin:0 0 6px}
+.fyt-more a{color:#f7931a}
+.fyt-more b{color:#f4f0ea}
+.fyt-more .nt{font-size:13.5px;color:#a0978f}
+.fyt-more .tb{overflow-x:auto;margin:4px 0 16px;max-width:760px;border:1px solid #24211e;border-radius:12px}
+.fyt-more table{width:100%;border-collapse:collapse;font-size:15px}
+.fyt-more th,.fyt-more td{padding:10px 14px;text-align:left;border-top:1px solid #24211e;color:#d9d3cb;white-space:normal;vertical-align:top}
+.fyt-more th{border-top:0;color:#a0978f;font-weight:600;font-size:13.5px;background:rgba(255,255,255,.03)}
+.fyt-more details{border-top:1px solid #24211e;padding:14px 0;margin:0}
+.fyt-more details:last-of-type{border-bottom:1px solid #24211e}
+.fyt-more summary{cursor:pointer;font-weight:600;font-size:16.5px;color:#f4f0ea;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.fyt-more summary::-webkit-details-marker{display:none}
+.fyt-more summary::after{content:"+";color:#f7931a;font-weight:700}
+.fyt-more details[open] summary::after{content:"−"}
+.fyt-more details p{margin:10px 0 0}
+@media (max-width:480px){.fyt-more th,.fyt-more td{padding:9px 10px;font-size:14px}}
+</style>
+<script type="application/ld+json" id="fyt-faq-ld">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "มี 1 BTC เกษียณได้มั้ย",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ขึ้นกับว่าใช้เดือนละเท่าไหร่ หยุดทำงานเมื่อไหร่ และราคาโตแค่ไหน จากตัวอย่างข้างบน ถ้าโตปีละ 15% ใช้ไม่ถึง 1 BTC แต่ถ้าโตปีละ 10% 1 BTC ยังไม่พอ ลองใส่ตัวเลขของตัวเองด้านบนได้เลยครับ"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ควรใส่ว่า Bitcoin โตปีละกี่เปอร์เซ็นต์",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ไม่มีใครรู้ตัวเลขจริงครับ ผมแนะนำให้ลองอย่างน้อย 3 ค่า เช่น 5%, 10% และ 15% แล้ววางแผนจากค่าที่ต่ำก่อน"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ถ้าเริ่มช้า หรือเลื่อนวันหยุดทำงานออกไป ต่างกันแค่ไหน",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "จากตัวอย่างเดิมที่โตปีละ 15% ถ้าเลื่อนจากอายุ 60 เป็น 65 ยอด DCA ลดจากเดือนละ 7,466 เหลือ 3,982 บาท เพราะมีเวลาสะสมนานขึ้น และจำนวนปีที่ต้องใช้เงินสั้นลง"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "มี Bitcoin ครบตามตัวเลขนี้แล้ว จบเลยมั้ย",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ยังครับ หน้านี้คิดว่าราคาโตเรียบทุกปี แต่ราคาจริงขึ้นลงเป็นรอบ ขั้นต่อไปให้ลองที่ วางแผน Bitcoin หลังเกษียณ ว่าถ้าถอนใช้จริงจะอยู่ได้กี่ปี"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="fyt-nav" id="top">
@@ -224,6 +286,26 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     <p style="margin:0 0 14px;font-size:14.5px;line-height:1.7;opacity:.85"><b>Freeyourtime "MAP"</b> ตัวเลขในหน้านี้คิดจาก Bitcoin อย่างเดียว ถ้ามีเงินฝาก หุ้น หนี้ และรายจ่ายเป็นช่วงด้วย MAP จะรวมให้ทั้งหมด คุยกับ AI ราว 10 นาที</p>
     <a href="/plan/?src=tool" style="display:inline-block;font-weight:700;font-size:15px;line-height:1.4;padding:10px 22px;border-radius:999px;background:#f7931a;color:#1a1206;text-decoration:none">ทำแผนละเอียด "MAP" 99 บาท →</a>
   </div>
+  <section class="fyt-more" id="how">
+    <h2>เกษียณด้วย Bitcoin ต้องมีกี่ BTC คิดยังไง</h2>
+    <p>ไม่มีจำนวนเดียวที่ใช้ได้กับทุกคนครับ เครื่องมือนี้คิด 4 ขั้น</p>
+    <ol><li>เอาค่าใช้จ่ายต่อเดือนวันนี้ มาบวกเงินเฟ้อจนถึงวันที่หยุดทำงาน</li><li>ประมาณราคา Bitcoin ในแต่ละปี จากอัตราโตที่คุณใส่เอง</li><li>ดูว่าแต่ละปีหลังหยุดทำงาน ต้องขายกี่ BTC ถึงพอใช้ แล้วรวมทุกปี</li><li>หักจาก Bitcoin ที่มีอยู่แล้ว ที่เหลือคือส่วนที่ต้อง DCA</li></ol>
+    <h2>ตัวอย่าง: อายุ 40 อยากหยุดทำงานตอน 60</h2>
+    <p>สมมติว่า</p>
+    <ul><li>ใช้เดือนละ 50,000 บาท คิดเป็นค่าเงินวันนี้</li><li>ต้องพอใช้ถึงอายุ 85</li><li>เงินเฟ้อปีละ 3%</li><li>ยังไม่มี Bitcoin เลย</li><li>ราคา BTC วันนี้ 1,650,000 บาท</li></ul>
+    <p>พอถึงอายุ 60 ค่าใช้จ่ายเดือนละ 50,000 จะกลายเป็นราว 90,300 บาท</p>
+    <p>แล้วลองเปลี่ยนแค่ตัวเดียว คือ Bitcoin โตเฉลี่ยปีละเท่าไหร่</p>
+    <div class="tb"><table><thead><tr><th>สมมติว่า Bitcoin โตปีละ</th><th>ต้องมีวันหยุดทำงาน</th><th>ต้อง DCA เดือนละ</th></tr></thead><tbody><tr><td>5%</td><td>5.11 BTC</td><td>55,164 บาท</td></tr><tr><td>10%</td><td>1.26 BTC</td><td>19,419 บาท</td></tr><tr><td>15%</td><td>0.36 BTC</td><td>7,466 บาท</td></tr></tbody></table></div>
+    <p>คนเดียวกัน ใช้เงินเท่ากัน แต่คำตอบต่างกันราว 14 เท่า</p>
+    <p>ผมว่าอย่าดูแค่แถวที่สบายใจที่สุดครับ ลองใส่ตัวเลขต่ำไว้ก่อน แล้วดูว่าแผนยังไหวมั้ย</p>
+    <p class="nt">ตัวอย่างนี้คำนวณเมื่อ 29 ธ.ค. 2026 ใช้ราคา BTC 1,650,000 บาท ถ้าลองวันนี้ตัวเลขจะต่างไปตามราคาสด</p>
+    <h2>คำถามที่พบบ่อย</h2>
+    <details><summary>มี 1 BTC เกษียณได้มั้ย</summary><p>ขึ้นกับว่าใช้เดือนละเท่าไหร่ หยุดทำงานเมื่อไหร่ และราคาโตแค่ไหน จากตัวอย่างข้างบน ถ้าโตปีละ 15% ใช้ไม่ถึง 1 BTC แต่ถ้าโตปีละ 10% 1 BTC ยังไม่พอ ลองใส่ตัวเลขของตัวเองด้านบนได้เลยครับ</p></details>
+    <details><summary>ควรใส่ว่า Bitcoin โตปีละกี่เปอร์เซ็นต์</summary><p>ไม่มีใครรู้ตัวเลขจริงครับ ผมแนะนำให้ลองอย่างน้อย 3 ค่า เช่น 5%, 10% และ 15% แล้ววางแผนจากค่าที่ต่ำก่อน</p></details>
+    <details><summary>ถ้าเริ่มช้า หรือเลื่อนวันหยุดทำงานออกไป ต่างกันแค่ไหน</summary><p>จากตัวอย่างเดิมที่โตปีละ 15% ถ้าเลื่อนจากอายุ 60 เป็น 65 ยอด DCA ลดจากเดือนละ 7,466 เหลือ 3,982 บาท เพราะมีเวลาสะสมนานขึ้น และจำนวนปีที่ต้องใช้เงินสั้นลง</p></details>
+    <details><summary>มี Bitcoin ครบตามตัวเลขนี้แล้ว จบเลยมั้ย</summary><p>ยังครับ หน้านี้คิดว่าราคาโตเรียบทุกปี แต่ราคาจริงขึ้นลงเป็นรอบ ขั้นต่อไปให้ลองที่ <a href="/btc-retirement-withdrawal.html">วางแผน Bitcoin หลังเกษียณ</a> ว่าถ้าถอนใช้จริงจะอยู่ได้กี่ปี</p></details>
+    <p class="nt" style="margin-top:16px">ตัวเลขทั้งหมดเป็นการจำลองจากสมมติฐาน ไม่ใช่การทำนายราคา และไม่ใช่คำแนะนำการลงทุน</p>
+  </section>
 </div>
 
 <footer class="fyt-foot"><div>
