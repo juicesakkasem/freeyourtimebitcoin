@@ -385,6 +385,7 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
         <div class="ctrl-head"><label for="price">ราคา BTC ตอนนี้</label><span class="unit">บาท / BTC</span></div>
         <div class="numwrap"><span class="pre">&#3647;</span><input class="num" type="text" inputmode="numeric" autocomplete="off" id="price"></div>
         <input type="range" id="priceR" min="50000" max="10000000" step="1000">
+        <small id="priceNote" aria-live="polite" style="display:block;margin-top:6px;font-size:12px;line-height:1.6;color:var(--ink-2)"></small>
       </div>
 
       <div class="ctrl">
@@ -463,14 +464,16 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
   </div>
   <footer>
     <b>ข้อสมมติของโมเดล:</b> ซื้อด้วยเงินก้อนคงที่ทุกต้นเดือน ราคาโตแบบทบต้นสม่ำเสมอตามอัตราที่ตั้งไว้ (ราคาเดือนที่ m = ราคาปัจจุบัน &times; (1+อัตราโต)<sup>m/12</sup>) ไม่รวมค่าธรรมเนียม/ภาษี<br>
-    <b>ราคาเริ่มต้น</b> &#3647;2,098,474/BTC (&asymp; $62,621) ดึงสดจาก CoinGecko เมื่อ 14 ก.ค. 2026 &mdash; ปรับได้ตามจริง<br>
+    <b>ราคาเริ่มต้น</b> ดึงราคาสดจาก CoinGecko ทุกครั้งที่เปิดหน้า &mdash; แก้เองได้<br>
     <b>หมายเหตุ:</b> เป็นแบบจำลองเชิงคณิตศาสตร์เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน ราคา BTC จริงผันผวนสูงและไม่โตคงที่
   </footer>
 </div>
 
 <script>
 (function(){
-  var DEF={price:2098474,monthly:10000,years:30,growth:20,existing:0};
+  var FALLBACK_DATE="30 ธ.ค. 2026";                 // วันที่ของราคาสำรองใน DEF.price (ใช้เมื่อดึงราคาสดไม่ได้)
+  var priceTouched=false, liveNote="";
+  var DEF={price:1638644,monthly:10000,years:30,growth:20,existing:0};
   var CFG={
     price:{min:50000,max:10000000,comma:true},
     monthly:{min:500,max:500000,comma:true},
@@ -508,7 +511,24 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
     el.addEventListener("blur",function(){ var v=num(id); el.value=cfg.comma?grp(v):v; rng.value=v; render(); });
     rng.addEventListener("input",function(){ el.value=cfg.comma?grp(rng.value):rng.value; render(); });
   });
-  $("reset").addEventListener("click",function(){setVals(DEF);render();});
+  $("price").addEventListener("input",function(){priceTouched=true;$("priceNote").textContent="ราคาที่ใส่เอง";});
+  $("priceR").addEventListener("input",function(){priceTouched=true;$("priceNote").textContent="ราคาที่ใส่เอง";});
+  $("reset").addEventListener("click",function(){priceTouched=false;setVals(DEF);$("priceNote").textContent=liveNote;render();});
+
+  // ราคาสดจาก CoinGecko ตอนเปิดหน้า · ไม่ทับราคาที่ผู้ใช้ใส่เองหรือที่มาจากแผน MAP
+  function fetchLivePrice(){
+    var say=function(t){liveNote=t;if(!priceTouched)$("priceNote").textContent=t;};
+    say("กำลังดึงราคาสด…");
+    fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=thb",{cache:"no-store"})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(j){
+        var v=Math.round(+j.bitcoin.thb); if(!(v>0))throw 0;
+        DEF.price=v;
+        if(!priceTouched){setVals({price:v});render();}
+        say("ราคาสด CoinGecko · อัปเดต "+new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})+" น. (แก้เองได้)");
+      })
+      .catch(function(){say("ดึงราคาสดไม่ได้ ใช้ราคาวันที่ "+FALLBACK_DATE+" แทน (แก้เองได้)");});
+  }
 
   function setVals(v){for(var k in v){var cfg=CFG[k]; $(k).value=cfg.comma?grp(v[k]):v[k]; $(k+"R").value=v[k];}}
   function getVals(){return{
@@ -693,6 +713,7 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
   applyTheme();
   setVals(DEF);
   render();
+  fetchLivePrice();
 })();
 </script>
 <footer class="fyt-foot"><div>
