@@ -210,6 +210,9 @@ footer.site-foot{margin-top:56px;border-top:1px solid var(--line);padding:0;font
 /* waitlist */
 .wl-lead{font-size:18px;color:var(--bright);margin:6px 0 0}
 .wl-pick{margin:4px 0 0;font-size:17px;font-weight:600;color:var(--bright)}
+.wl-sample{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px;min-width:0}.wl-sample h2{font-size:19px}.wl-sample>p{margin:0}
+.sm-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 0 12px}.sm-row figure{flex:0 0 min(78%,300px);margin:0;scroll-snap-align:start}
+.sm-row figcaption{font-size:14.5px;font-weight:600;color:var(--bright);margin-bottom:8px}.sm-row figcaption b{color:var(--orange);margin-right:4px}.sm-row img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
 .wl-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .wl-price{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column}
 .wl-best{border-color:var(--orange);background:linear-gradient(180deg,var(--orange-soft),var(--surface) 55%)}
@@ -391,6 +394,16 @@ header.open .links .dd-menu a{padding:10px var(--gut,16px) 10px calc(var(--gut,1
       <li>แนะนำทางเลือก พร้อมตารางเงินรายปี</li>
       <li>บันทึกเป็น PDF เก็บไว้ดูได้</li>
     </ul>
+    <div class="wl-sample">
+      <h2>ตัวอย่างแผนที่จะได้</h2>
+      <p>คนสมมติ อายุ 40 อยากหยุดทำงานตอน 58 รายได้เดือนละ 60,000 เก็บได้ 12,000 บาท แผนบอกว่าเงินจะพอถึงเมื่อไหร่ และต้องปรับตรงไหน</p>
+      <div class="sm-row" tabindex="0" role="group" aria-label="ภาพตัวอย่างแผน 3 ภาพ เลื่อนดูได้">
+        <figure><figcaption><b>1</b> เงินพอถึงอายุเท่าไหร่</figcaption><img src="/plan/sample-1.webp" width="780" height="1360" loading="lazy" alt="ตัวอย่างผลสรุป: เงินจะหมดตอนอายุ 73 ควรมี 18.5 ล้านบาท แต่คาดว่าจะมี 12.3 ล้านบาท"></figure>
+        <figure><figcaption><b>2</b> เส้นทางเงินตลอดชีวิต</figcaption><img src="/plan/sample-2.webp" width="780" height="1360" loading="lazy" alt="ตัวอย่างกราฟเงินตั้งแต่อายุ 40 ถึง 85 และผลเมื่อเปลี่ยนสมมติฐาน Bitcoin 3 แบบ"></figure>
+        <figure><figcaption><b>3</b> ทางเลือกปิดช่องว่าง</figcaption><img src="/plan/sample-3.webp" width="780" height="1360" loading="lazy" alt="ตัวอย่างทางเลือก: ออมเพิ่ม 11,800 บาทต่อเดือน หยุดทำงานช้าลง 7 ปี หรือ DCA เพิ่ม 4,500 บาทต่อเดือน"></figure>
+      </div>
+      <p class="foot-note">เป็นบางส่วนของแผน ตัวเลขมาจากสมมติฐาน เช่น Bitcoin โตปีละ 15% และเงินเฟ้อ 7% ไม่ใช่การทำนายราคา แผนของคุณจะต่างไปตามตัวเลขของคุณเอง</p>
+    </div>
     <div class="wl-prices">
       <div class="wl-price"><div class="wl-name">แผนเดียว</div><div class="wl-amt"><b class="num">99</b> บาท</div><div class="wl-sub">ทำครั้งเดียว เก็บไว้ดูได้ตลอด</div><ul class="wl-list"><li>คุยกับ AI ทำแผนของคุณ 1 แผน</li><li>ตัวเลขที่ "พอเพียง" และเงินที่ต้องเก็บต่อเดือน</li><li>ทางเลือก พร้อมตารางเงินรายปี</li><li>แก้ตัวเลขเองได้ 1 ครั้ง</li><li>บันทึกเป็น PDF</li></ul><div class="wl-buy" hidden><button class="btn solid" type="button" data-buy="99">ซื้อแผนเดียว 99 บาท</button></div></div>
       <div class="wl-price wl-best"><div class="wl-name">ทั้งปี <span class="wl-badge">ใช้ได้ 1 ปี</span></div><div class="wl-amt"><b class="num">399</b> บาท</div><div class="wl-sub">เฉลี่ยเดือนละราว 33 บาท</div><ul class="wl-list"><li>ได้ทุกอย่างเหมือนแบบแผน 99 บาท</li><li>ทำแผนใหม่กับ AI ได้เดือนละ 1 แผน</li><li>แก้ตัวเลขในแผนเองได้เดือนละ 3 ครั้ง</li></ul><div class="wl-more">เครื่องมือเสริม</div><ul class="wl-list"><li>เก็บทุกแผนไว้ดูย้อนหลัง<br>และเทียบกับแผนครั้งก่อน</li><li>ลองปรับตัวเลขใต้กราฟ<br>เช่น หยุดทำงานเร็วขึ้น <span class="nw">ออมเพิ่ม</span><br>เห็นเส้นเทียบกับแผนปัจจุบันทันที</li><li>บันทึกยอดออมแต่ละเดือน<br>เทียบกับที่แผนตั้งไว้</li><li>เปิดตัวเลขจากแผนในเครื่องมืออื่นบนเว็บ<br>เช่น Wealth Planner</li></ul><div class="wl-buy" hidden><button class="btn solid" type="button" data-buy="399">ซื้อทั้งปี 399 บาท</button></div><div class="wl-buy" data-soon="399"><span class="btn" style="display:flex;width:100%;justify-content:center;cursor:default;opacity:.75">เปิดเร็ว ๆ นี้</span></div></div>
